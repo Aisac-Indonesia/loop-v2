@@ -79,9 +79,11 @@
 
 ## Issue & Blocker
 
-| # | Issue | Severity | Status |
-|---|-------|----------|--------|
-| 1 | `[Deskripsi issue]` | `[high/medium/low]` | `[open/fixed]` |
+> Root cause wajib diisi. Sebelum memperbaiki, cocokkan dengan `memory/SIM.md` dan tulis **prediksi**. Root cause yang sama muncul kedua kalinya (proyek mana pun) → buka/tambah masalah di SIM dan isi kolom *SIM*.
+
+| # | Issue | Severity | Root cause | Prediksi perbaikan (sebelum) | Hasil (sesudah) | Status | SIM |
+|---|-------|----------|------------|------------------------------|-----------------|--------|-----|
+| 1 | `[Deskripsi issue]` | `[high/medium/low]` | `[akar masalah]` | `[apa yang berubah kalau fix benar]` | `[hasil nyata]` | `[open/fixed]` | `[P-xxx / —]` |
 
 ---
 

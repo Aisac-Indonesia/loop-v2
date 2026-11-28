@@ -9,7 +9,8 @@ Steps:
 2. Review user feedback
 3. Identify improvement areas
 4. Implement improvements
-5. Update templates/progress.md with results
-6. Loop back to phase 01-PLANNING for next iteration
+5. SIM upkeep: match this interval's root causes against $LOOP_HOME/memory/SIM.md, close pending verdicts, and propose a rule promotion in user_requirement.md only for problems with >= 2 helpful attempts in >= 2 projects (never apply without user approval)
+6. Update templates/progress.md with results
+7. Loop back to phase 01-PLANNING for next iteration
 
 Allowed tools: Read(*), Write(*), Edit(*), Bash(*)

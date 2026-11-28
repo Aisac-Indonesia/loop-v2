@@ -1,5 +1,22 @@
 # Changelog
 
+## [2.1.0] - Self-Improvement Memory
+
+Loop V2 sekarang belajar dari pengalaman lintas proyek. Diadaptasi (versi ringan) dari *Self-Improvement Memory* — Google Cloud AI × Penn State, [arXiv 2611.18856](https://arxiv.org/abs/2611.18856).
+
+### Added
+- `memory/SIM.md` — masalah berulang (`P-xxx`) → attempt → **prediksi (ditulis sebelum)** → hasil → vonis → bukti → model/agent. Mulai kosong.
+- `memory/README.md` — aturan menulis, vonis, status, promosi ke aturan permanen (wajib approval user), perawatan, template
+- Aturan #25 **Self-Improvement Memory** di `RULES-OF-THE-GAME.md`
+- Seksi **Recall & Reflect** di fase 01, 03, 04, 05; perawatan SIM di fase 07
+- Langkah Recall/Reflect/SIM upkeep di prompt fase 01, 03, 04, 05, 07
+- `scripts/phase-runner.sh`: `LOOP_HOME` (lokasi kanonik SIM), disubstitusi ke prompt fase
+- Blok `memory` di `templates/taskflow-config.json`
+
+### Changed
+- Tabel *Issue & Blocker* (`templates/progress.md`, `FLOW.md`): kolom Root cause, Prediksi perbaikan, Hasil, dan SIM
+- Error recovery di `FLOW.md`: cocokkan root cause dengan SIM sebelum fix; retry yang gagal tetap dicatat
+
 ## [2.0.0] - 2026-07-24
 
 ### Added

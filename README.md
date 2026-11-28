@@ -27,6 +27,7 @@ Prerequisites → Planning → Wireframe → Backend → Frontend → Audit → 
 | Crash recovery | ❌ Lost progress | **✅ Resume from checkpoint** |
 | Sub-agent orchestration | None | **Per-phase Claude Code sub-agents** |
 | Logging | Minimal | **Structured logs** |
+| Belajar lintas proyek | ❌ | **Self-Improvement Memory** (`memory/SIM.md`, 2.1) |
 
 ## 🏗️ 8 Fase
 
@@ -58,6 +59,8 @@ Prerequisites → Planning → Wireframe → Backend → Frontend → Audit → 
 # 4. Resume after interruption
 ./scripts/run-flow.sh --resume
 ```
+
+> **Self-Improvement Memory:** setiap fase 01/03/04/05 membaca `memory/SIM.md` dan mencatat pelajaran baru (Aturan #25, [memory/README.md](memory/README.md)). Kalau workflow disalin ke folder proyek, set `LOOP_HOME=/path/ke/loop-v2-induk` supaya pelajaran terbawa ke proyek lain.
 
 ### Via OpenClaw (TaskFlow orchestration)
 
@@ -100,6 +103,9 @@ sainskerta-loop-workflow-v2/
 │   ├── DATA-PROTECTION-ID.md     ← UU PDP + PP 33/2026
 │   ├── TESTING-TDD.md            ← TDD & coverage gate
 │   └── ISO-27001-27701.md        ← ISO 27001/27701 (aspirasional)
+├── memory/                       ← Self-Improvement Memory (lintas proyek)
+│   ├── SIM.md
+│   └── README.md
 ├── templates/                    ← Template file
 │   ├── progress.md
 │   ├── user_requirement.md

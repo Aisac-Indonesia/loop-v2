@@ -268,6 +268,22 @@ Setelah audit selesai, buat laporan:
 
 ---
 
+## 🧠 Recall & Reflect — Self-Improvement Memory
+
+> Aturan #25. Aturan lengkap: [memory/README.md](../memory/README.md).
+
+**Di awal fase (Recall):**
+- [ ] Baca [`memory/SIM.md`](../memory/SIM.md) **utuh**; catat di `progress.md` masalah SIM yang relevan dan pelajaran yang diterapkan (atau "tidak ada")
+- [ ] Kalau fase ini akan mengubah cara kerja (aturan, dokumen fase, checklist, template, prompt, `CLAUDE.md`, script): tulis attempt + **prediksi** di SIM **sebelum** mengerjakan
+- [ ] Fokus fase 05: temuan audit yang pernah muncul di proyek lain → cek lebih dulu
+
+**Setelah self-check (Reflect):**
+- [ ] Prediksi dicek terhadap bukti (CI, test, audit, koreksi user) → isi hasil + vonis + bukti di SIM
+- [ ] Root cause di tabel *Issue & Blocker* dicocokkan dengan SIM; kemunculan **kedua** root cause yang sama (proyek mana pun) → buka/tambah `P-xxx`
+- [ ] Vonis ❌ → perubahan di-revert, alasannya ditulis
+
+---
+
 ## ✅ Output Fase 05
 
 Setelah fase ini selesai:
