@@ -152,6 +152,25 @@ Setiap interval:
 
 ---
 
+## 🧠 Perawatan Self-Improvement Memory (SIM)
+
+Fase 07 memperbaiki **aplikasi**; langkah ini memperbaiki **cara kerja Loop V2** dari pengalaman proyek. Aturan lengkap: [memory/README.md](../memory/README.md).
+
+**Setiap interval (default 7 hari):**
+- [ ] Error yang ditangani minggu ini (tabel *Issue & Blocker*) dicocokkan dengan `memory/SIM.md`; root cause yang muncul kedua kalinya → buka/tambah `P-xxx`
+- [ ] Attempt dengan vonis `⏳` yang buktinya sudah ada → isi hasil + vonis
+
+**Bulanan:**
+- [ ] Gabungkan masalah yang sama; ringkas masalah `promoted`; arsipkan `dropped` > 90 hari ke `memory/archive/`
+- [ ] Jaga `SIM.md` < ±400 baris agar tetap dibaca utuh
+
+**Promosi ke aturan permanen (WAJIB approval user):**
+- [ ] Masalah dengan **≥ 2 attempt ✅ di ≥ 2 proyek** dan tanpa ❌ yang belum dijelaskan → tulis usulan di `user_requirement.md`
+- [ ] Setelah user approve → terapkan ke RULES/dokumen fase/template, ubah status jadi `promoted → <file / Aturan #>`
+- [ ] Ditolak user → catat alasannya di blok masalah, jangan diusulkan ulang tanpa bukti baru
+
+---
+
 ## 🔄 Improvement Loop Diagram
 
 ```

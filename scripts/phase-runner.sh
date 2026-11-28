@@ -8,6 +8,9 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 WORKFLOW_DIR="$(dirname "$SCRIPT_DIR")"
 STATE_SH="$SCRIPT_DIR/state.sh"
+# Canonical Loop V2 home that holds memory/SIM.md (shared across projects).
+# Override when this workflow is a per-project copy: LOOP_HOME=/path/to/loop-v2
+export LOOP_HOME="${LOOP_HOME:-$WORKFLOW_DIR}"
 
 # Phases that pause for human approval instead of auto-advancing.
 # ponytail: hardcoded gate; move to orchestrator/flow-plan.yaml if it grows.
@@ -52,6 +55,8 @@ if [ -f "$PROMPT_FILE" ]; then
 else
   PROMPT="Execute the workflow phase documented in phases/$PHASE.md. Follow every step, then report completion."
 fi
+# Resolve the SIM location written as $LOOP_HOME in prompt templates.
+PROMPT="${PROMPT//\$LOOP_HOME/$LOOP_HOME}"
 
 # 3. Drive Claude Code (sub-agent per phase). Prefer project CLI, fall back to `claude`.
 run_claude() {

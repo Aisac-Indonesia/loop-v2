@@ -1893,13 +1893,13 @@ Output: Error ter-handle
    a. Catat error di `progress.md`:
       ```
       ## Issue & Blocker
-      | # | Issue | Severity | Status |
-      |---|-------|----------|--------|
-      | 1 | Error di UserController@update: Call to member function on null | HIGH | auto-fix |
+      | # | Issue | Severity | Root cause | Prediksi perbaikan (sebelum) | Hasil (sesudah) | Status | SIM |
+      |---|-------|----------|------------|------------------------------|-----------------|--------|-----|
+      | 1 | Error di UserController@update: Call to member function on null | HIGH | [analisa] | [apa yang akan berubah kalau fix benar] | | auto-fix | — |
       ```
-   b. Analisa root cause
-   c. Coba fix otomatis
-   d. Jika berhasil → update status ke `fixed`
+   b. Analisa root cause, lalu cocokkan dengan `memory/SIM.md` — pakai perbaikan yang sudah terbukti (✅), hindari yang tercatat ➖/❌
+   c. Tulis prediksi perbaikan, lalu coba fix otomatis
+   d. Jika berhasil → isi kolom Hasil, update status ke `fixed`. Root cause yang sama sudah pernah muncul (proyek mana pun) → buka/tambah masalah di SIM dan isi kolom SIM
    e. Jika gagal (retry 3x) → kasih tau user:
       ```
       ## [ATTENTION] — Error Tidak Bisa Di-auto-fix
@@ -2149,10 +2149,10 @@ Auto-fill **tidak berlaku** jika:
 
 **Prosedur:**
 1. Catat error di `progress.md`
-2. Analisa root cause
-3. Generate fix untuk error tersebut
+2. Analisa root cause, cocokkan dengan `memory/SIM.md` (pakai perbaikan ✅, hindari yang ➖/❌)
+3. Tulis prediksi perbaikan, lalu generate fix untuk error tersebut
 4. Apply fix
-5. **Retry** (maks 3x)
+5. **Retry** (maks 3x) — setiap retry yang gagal dicatat sebagai hasil, bukan dihapus
 6. Jika berhasil → lanjutkan
 7. Jika gagal 3x → kasih tau user:
    ```

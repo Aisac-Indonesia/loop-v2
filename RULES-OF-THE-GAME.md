@@ -238,6 +238,22 @@ File `progress.md` WAJIB diupdate setiap kali ada perubahan status. Ini satu-sat
 
 ---
 
+## 🧠 Aturan Belajar (Self-Improvement)
+
+### 25. Self-Improvement Memory (SIM) — WAJIB
+Loop V2 belajar dari pengalaman lintas proyek lewat [`memory/SIM.md`](memory/SIM.md).
+
+- **Recall:** awal fase 01, 03, 04, 05 membaca `memory/SIM.md` **utuh** dan menerapkan pelajaran yang relevan.
+- **Prediksi dulu:** setiap perubahan cara kerja (aturan, dokumen fase, checklist, template, prompt, `CLAUDE.md`, script) dicatat sebagai attempt dengan **prediksi yang ditulis sebelum** perubahan diterapkan.
+- **Reflect:** setelah self-check/audit, prediksi dicek terhadap bukti nyata (CI, audit, koreksi user). Kegagalan tetap dicatat.
+- **Kelompokkan per akar masalah:** root cause yang sama muncul kedua kalinya di proyek mana pun → masalah `P-xxx` di SIM.
+- **Tidak ada secret/kredensial/data pribadi** di SIM (Aturan #19, `standards/TWELVE-FACTOR.md`).
+- **Promosi ke aturan permanen hanya dengan approval user** (≥ 2 attempt ✅ di ≥ 2 proyek) — sejalan dengan Aturan #10.
+
+Lokasi kanonik: `$LOOP_HOME/memory/SIM.md` (folder Loop V2), bukan salinan di folder proyek. Detail: [memory/README.md](memory/README.md).
+
+---
+
 ## 📋 Checklist Sebelum Project Dimulai
 
 - [ ] User sudah siapkan database credentials
@@ -245,6 +261,7 @@ File `progress.md` WAJIB diupdate setiap kali ada perubahan status. Ini satu-sat
 - [ ] User sudah siapkan requirement dasar (user_requirement.md)
 - [ ] Folder project sudah di-setup
 - [ ] Loop workflow sudah siap
+- [ ] `memory/SIM.md` sudah dibaca; pelajaran yang relevan untuk stack/proyek ini dicatat
 - [ ] Skrining DPIA dijawab, ROPA awal dibuat, kebutuhan DPO diputuskan (aturan #19)
 - [ ] Tier SLO project disepakati dengan user (aturan #18)
 

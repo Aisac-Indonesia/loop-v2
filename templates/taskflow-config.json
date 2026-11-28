@@ -1,11 +1,18 @@
 {
-  "workflowVersion": "2.0.0",
+  "workflowVersion": "2.1.0",
   "projectName": "",
   "startDate": "",
   "currentPhase": "00-PREREQUISITES",
   "agentConfig": {
     "model": "claude-privasimu",
     "allowedTools": ["Read(*)", "Write(*)", "Edit(*)", "Bash(*)", "WebFetch(*)", "WebSearch"]
+  },
+  "memory": {
+    "enabled": true,
+    "file": "$LOOP_HOME/memory/SIM.md",
+    "rules": "memory/README.md",
+    "recallPhases": ["01-PLANNING", "03-BACKEND", "04-FRONTEND", "05-AUDIT"],
+    "promotionNeedsUserApproval": true
   },
   "phases": [
     {"id": "00-PREREQUISITES", "name": "Prerequisites"},
