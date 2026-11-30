@@ -274,6 +274,20 @@ Detail, brief reviewer, dan checklist DL-01..06: [standards/DELUSIONAL-PROMPTING
 
 ---
 
+## ⚡ Aturan Eksekusi (Temuan Massal)
+
+### 27. Satu Tiket per Modul untuk Temuan Massal — WAJIB
+Bila temuan menumpuk — ratusan sampai ribuan, dari code review, audit Fase 05, security review, scan otomatis, atau QA — **gabungkan semua temuan dalam satu fitur/modul ke dalam satu tiket dan kerjakan langsung di tiket itu**: satu branch, satu PR, satu putaran review per modul.
+
+- **Kelompokkan per modul dulu**, bukan satu tiket per temuan. Temuan dengan akar masalah yang sama tetap satu tiket walau tersebar di beberapa file modul itu.
+- **Daftar centang di dalam tiket:** setiap temuan dicatat ID-nya → perbaikan → bukti verifikasi (test, log, atau screenshot), supaya tidak ada yang tercecer dan reviewer bisa menelusuri satu per satu.
+- **Satu kali gate per tiket:** test modul + full suite, satu code review, dan satu security review, lalu merge. Tidak ada PR kecil-kecil yang saling bentrok di file yang sama.
+- **Jangan campur modul:** temuan lintas modul dipecah per modul; perubahan arsitektur tetap dibawa ke user (Aturan #10).
+
+**Kenapa:** menghindari PR conflict dan antrean code review/security review yang panjang; dalam praktik memangkas waktu penyelesaian sekitar 30–100×.
+
+---
+
 ## 📋 Checklist Sebelum Project Dimulai
 
 - [ ] User sudah siapkan database credentials
@@ -289,6 +303,7 @@ Detail, brief reviewer, dan checklist DL-01..06: [standards/DELUSIONAL-PROMPTING
 ## 📋 Checklist Sebelum Deploy
 
 - [ ] Audit keamanan sudah dilakukan
+- [ ] Temuan audit/review dikerjakan per modul (Aturan #27): satu tiket + satu PR per modul, daftar centang temuan lengkap
 - [ ] Semua form sudah ada validasi
 - [ ] Error handling sudah cover semua edge case
 - [ ] UI sudah responsive (mobile tested)
