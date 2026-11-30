@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.3.0] - Satu tiket per modul untuk temuan massal
+
+Temuan yang menumpuk (ratusan sampai ribuan) dikerjakan per fitur/modul dalam satu tiket, bukan satu tiket per temuan: menghindari PR conflict serta antrean code review dan security review, memangkas waktu penyelesaian sekitar 30–100×.
+
+### Added
+- Aturan #27 **Satu Tiket per Modul untuk Temuan Massal** di `RULES-OF-THE-GAME.md` (+ item di Checklist Sebelum Deploy)
+- `phases/05-AUDIT.md`: checklist Temuan Massal → Satu Tiket per Modul
+
+### Catatan
+- Nomor Aturan #26 dan versi 2.2.0 dicadangkan untuk Delusional Prompting yang sedang disiapkan.
+
 ## [2.1.0] - Self-Improvement Memory
 
 Loop V2 sekarang belajar dari pengalaman lintas proyek. Diadaptasi (versi ringan) dari *Self-Improvement Memory* — Google Cloud AI × Penn State, [arXiv 2611.18856](https://arxiv.org/abs/2611.18856).
