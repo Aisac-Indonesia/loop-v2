@@ -224,6 +224,17 @@ Standar: [standards/TWELVE-FACTOR.md](../standards/TWELVE-FACTOR.md)
 
 ---
 
+### □ 15. Temuan Massal → Satu Tiket per Modul (Aturan #27)
+
+Bila audit menghasilkan banyak temuan (ratusan sampai ribuan), jangan buka satu tiket per temuan.
+
+- [ ] Temuan dikelompokkan per fitur/modul; satu modul = satu tiket = satu branch = satu PR
+- [ ] Setiap tiket memuat daftar centang: ID temuan → perbaikan → bukti verifikasi
+- [ ] Test modul + full suite, code review, dan security review dijalankan **sekali per tiket**
+- [ ] Temuan lintas modul dipecah per modul; perubahan arsitektur dibawa ke user (Aturan #10)
+
+---
+
 ## 📋 Output Audit
 
 Setelah audit selesai, buat laporan:
