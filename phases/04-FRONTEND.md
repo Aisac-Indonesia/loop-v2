@@ -480,15 +480,11 @@ Detail: [standards/DATA-PROTECTION-ID.md](../standards/DATA-PROTECTION-ID.md) §
 
 ## 🚀 Target Delusional
 
-> Aturan #26. Standar: [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md). Rumus: **target ekstrem berangka + skala nyata + invarian "tanpa merusak …"**.
+> Aturan #26 · [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md) · rumus: **target ekstrem berangka + skala nyata + invarian** · pagar PG-01..10 · `$LOOP_HOME/scripts/dp-guard.sh <baseline>`
 
-**Fokus DP-01 & DP-02.** Contoh target: *"Buat waktu muat halaman ini 100x lebih cepat pada data 10.000 baris tanpa mengubah perilaku penyimpanan."* dan *"Hapus setengah dari kode komponen halaman ini tanpa merusak satu pun fitur yang berjalan."*
+**DP-04** untuk setiap bug. **DP-01** pada halaman yang terukur paling lambat: *"Buat waktu muat halaman ini 100x lebih cepat pada data 10.000 baris tanpa mengubah perilaku penyimpanan."*
 
-- [ ] Target fase ini ditulis dengan rumus delusional di plan / `progress.md`
-- [ ] Invarian dikunci test hijau sebelum mulai; baseline diukur
-- [ ] Pagar PG-01..10 dipatuhi — tidak ada test dihapus/dilonggarkan, tidak ada validasi/fitur dibuang tanpa izin user
-- [ ] Hasil dilaporkan dengan angka nyata ("tercapai X× dari target Y×"); sisa jarak dicatat
-- [ ] Gate approval dan keputusan user tetap dihormati
+- [ ] Setiap bug fix punya test merah-sebelum-hijau; hasil DP-01 tercatat dengan angka, `dp-guard.sh` PASSED, vonis reviewer SAH
 
 ---
 

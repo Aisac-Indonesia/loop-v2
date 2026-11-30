@@ -63,7 +63,7 @@ Prerequisites → Planning → Wireframe → Backend → Frontend → Audit → 
 
 > **Self-Improvement Memory:** setiap fase 01/03/04/05 membaca `memory/SIM.md` dan mencatat pelajaran baru (Aturan #25, [memory/README.md](memory/README.md)). Kalau workflow disalin ke folder proyek, set `LOOP_HOME=/path/ke/loop-v2-induk` supaya pelajaran terbawa ke proyek lain.
 
-> **Delusional Prompting (2.2):** setiap target fase ditulis sebagai target ekstrem berangka + skala nyata + invarian — mis. *"Buat waktu muat halaman ini 100x lebih cepat pada data 10.000 baris tanpa mengubah perilaku penyimpanan."* Dijaga pagar PG-01..10 (test tidak boleh dilonggarkan, ukur dengan cara sama, izin user untuk perubahan besar); hasil dilaporkan dengan angka nyata (Aturan #26, [standards/DELUSIONAL-PROMPTING.md](standards/DELUSIONAL-PROMPTING.md)).
+> **Delusional Prompting (2.2):** ambisius soal target, ilmiah soal hasil. Target ditulis sebagai target ekstrem berangka + skala nyata + invarian — mis. *"Buat waktu muat halaman ini 100x lebih cepat pada data 10.000 baris tanpa mengubah perilaku penyimpanan."* — lalu dibuktikan: `scripts/dp-guard.sh` menolak test yang dilemahkan, dan reviewer independen mengulang angkanya (Aturan #26, [standards/DELUSIONAL-PROMPTING.md](standards/DELUSIONAL-PROMPTING.md)).
 
 ### Via OpenClaw (TaskFlow orchestration)
 

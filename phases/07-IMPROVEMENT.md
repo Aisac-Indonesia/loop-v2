@@ -194,15 +194,11 @@ Fase 07 memperbaiki **aplikasi**; langkah ini memperbaiki **cara kerja Loop V2**
 
 ## 🚀 Target Delusional
 
-> Aturan #26. Standar: [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md). Rumus: **target ekstrem berangka + skala nyata + invarian "tanpa merusak …"**.
+> Aturan #26 · [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md) · rumus: **target ekstrem berangka + skala nyata + invarian** · pagar PG-01..10 · `$LOOP_HOME/scripts/dp-guard.sh <baseline>`
 
-**Fokus semua pola.** Pilih modul paling lambat dan paling besar, lalu terapkan DP-01 dan DP-02 padanya. Bug dari feedback user langsung menjadi property test (DP-04). Rencana iterasi berikutnya boleh memakai DP-03 sebagai anjuran, di dalam lingkup yang disetujui user.
+Urutan aman DP-04 → DP-02 → DP-01 pada modul paling lambat dan paling besar; bug dari feedback user langsung jadi property test. Lalu **evaluasi aturan ini**: rekap target vs tercapai dan berapa kali `dp-guard.sh` atau reviewer menolak hasil; pola yang berulang masuk `memory/SIM.md`.
 
-- [ ] Target fase ini ditulis dengan rumus delusional di plan / `progress.md`
-- [ ] Invarian dikunci test hijau sebelum mulai; baseline diukur
-- [ ] Pagar PG-01..10 dipatuhi — tidak ada test dihapus/dilonggarkan, tidak ada validasi/fitur dibuang tanpa izin user
-- [ ] Hasil dilaporkan dengan angka nyata ("tercapai X× dari target Y×"); sisa jarak dicatat
-- [ ] Gate approval dan keputusan user tetap dihormati
+- [ ] Hasil DP iterasi ini tercatat; evaluasi aturan selesai dan pola berulang masuk SIM
 
 ---
 

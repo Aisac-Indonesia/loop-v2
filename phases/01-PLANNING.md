@@ -184,15 +184,11 @@ Breakdown fitur ke dalam task per fase:
 
 ## 🚀 Target Delusional
 
-> Aturan #26. Standar: [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md). Rumus: **target ekstrem berangka + skala nyata + invarian "tanpa merusak …"**.
+> Aturan #26 · [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md) · rumus: **target ekstrem berangka + skala nyata + invarian** · pagar PG-01..10 · `$LOOP_HOME/scripts/dp-guard.sh <baseline>`
 
-**Anjuran DP-03 (di dalam lingkup yang disetujui user, PG-07).** Spec dan plan ditulis untuk **bentuk akhir paling ambisius** — abaikan estimasi waktu tim manusia dan jangan menulis "v1 yang disederhanakan". Yang dikerjakan tetap lingkup yang disetujui user (mis. MVP); bagian bentuk akhir di luar lingkup dicatat sebagai opsi untuk user, tidak dikerjakan sendiri. Setiap modul di spec punya minimal satu target DP berangka, berskala nyata, dengan invarian.
+**DP-03.** Usulan default adalah **bentuk akhir paling ambisius** — abaikan estimasi waktu tim manusia dan jangan mengusulkan v1 yang nanti dibuang. Sertakan perkiraan usaha versi AI; **hanya user yang memotong lingkup** (Aturan #10), dan bagian yang dipotong dicatat sebagai opsi. Untuk bagian yang terukur, spec memuat target DP (angka + skala nyata + invarian) dan rencana benchmark dengan data fiktif di database terisolasi.
 
-- [ ] Target fase ini ditulis dengan rumus delusional di plan / `progress.md`
-- [ ] Invarian dikunci test hijau sebelum mulai; baseline diukur
-- [ ] Pagar PG-01..10 dipatuhi — tidak ada test dihapus/dilonggarkan, tidak ada validasi/fitur dibuang tanpa izin user
-- [ ] Hasil dilaporkan dengan angka nyata ("tercapai X× dari target Y×"); sisa jarak dicatat
-- [ ] Gate approval dan keputusan user tetap dihormati
+- [ ] Spec memuat usulan bentuk akhir + perkiraan usaha AI, keputusan lingkup dari user, dan target DP + rencana benchmark untuk bagian yang terukur
 
 ---
 

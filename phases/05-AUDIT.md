@@ -286,15 +286,11 @@ Setelah audit selesai, buat laporan:
 
 ## 🚀 Target Delusional
 
-> Aturan #26. Standar: [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md). Rumus: **target ekstrem berangka + skala nyata + invarian "tanpa merusak …"**.
+> Aturan #26 · [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md) · rumus: **target ekstrem berangka + skala nyata + invarian** · pagar PG-01..10 · `$LOOP_HOME/scripts/dp-guard.sh <baseline>`
 
-**Fokus DP-02 & DP-04.** Audit menagih dua target: *"Ubah setiap bug yang pernah kita perbaiki menjadi property test otomatis."* (telusuri commit `fix:` dan tabel *Issue & Blocker*) dan *"Hapus setengah dari basis kode ini tanpa merusak satu pun fitur yang berjalan."* (kode mati, duplikasi, dependency tak terpakai). Laporan audit memuat jumlah baris sebelum/sesudah dan jumlah bug lama yang sudah punya property test.
+Urutan aman pada seluruh basis kode: **DP-04** *"Ubah setiap bug yang pernah kita perbaiki menjadi property test otomatis."* (telusuri commit `fix:` dan tabel *Issue & Blocker*) → **DP-02** *"Hapus setengah dari basis kode ini tanpa merusak satu pun fitur yang berjalan."* (hanya yang aman, PG-05) → **DP-01** pada hambatan yang tersisa.
 
-- [ ] Target fase ini ditulis dengan rumus delusional di plan / `progress.md`
-- [ ] Invarian dikunci test hijau sebelum mulai; baseline diukur
-- [ ] Pagar PG-01..10 dipatuhi — tidak ada test dihapus/dilonggarkan, tidak ada validasi/fitur dibuang tanpa izin user
-- [ ] Hasil dilaporkan dengan angka nyata ("tercapai X× dari target Y×"); sisa jarak dicatat
-- [ ] Gate approval dan keputusan user tetap dihormati
+- [ ] Laporan audit memuat jumlah bug lama vs yang sudah punya test, baris sebelum/sesudah per kategori, angka DP-01, hasil `dp-guard.sh`, dan vonis reviewer
 
 ---
 
