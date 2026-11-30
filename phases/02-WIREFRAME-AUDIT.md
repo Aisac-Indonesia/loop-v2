@@ -232,6 +232,20 @@ User WAJIB approve mockup sebelum coding dimulai.
 
 ---
 
+## 🚀 Target Delusional
+
+> Aturan #26. Standar: [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md). Rumus: **target ekstrem berangka + skala nyata + invarian "tanpa merusak …"**.
+
+**Anjuran DP-03 (di dalam lingkup yang disetujui user, PG-07).** Wireframe menggambar layar **bentuk akhir**, lengkap dengan semua state (kosong, memuat, error, data 10.000 baris) — bukan layar sementara. Contoh target: *"Setiap alur utama selesai dalam ≤ 3 klik tanpa menghilangkan satu pun field wajib."*
+
+- [ ] Target fase ini ditulis dengan rumus delusional di plan / `progress.md`
+- [ ] Invarian dikunci test hijau sebelum mulai; baseline diukur
+- [ ] Pagar PG-01..10 dipatuhi — tidak ada test dihapus/dilonggarkan, tidak ada validasi/fitur dibuang tanpa izin user
+- [ ] Hasil dilaporkan dengan angka nyata ("tercapai X× dari target Y×"); sisa jarak dicatat
+- [ ] Gate approval dan keputusan user tetap dihormati
+
+---
+
 ## ✅ Output Fase 02
 
 Setelah fase ini selesai:

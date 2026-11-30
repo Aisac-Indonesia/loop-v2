@@ -192,6 +192,20 @@ Fase 07 memperbaiki **aplikasi**; langkah ini memperbaiki **cara kerja Loop V2**
 
 ---
 
+## 🚀 Target Delusional
+
+> Aturan #26. Standar: [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md). Rumus: **target ekstrem berangka + skala nyata + invarian "tanpa merusak …"**.
+
+**Fokus semua pola.** Pilih modul paling lambat dan paling besar, lalu terapkan DP-01 dan DP-02 padanya. Bug dari feedback user langsung menjadi property test (DP-04). Rencana iterasi berikutnya boleh memakai DP-03 sebagai anjuran, di dalam lingkup yang disetujui user.
+
+- [ ] Target fase ini ditulis dengan rumus delusional di plan / `progress.md`
+- [ ] Invarian dikunci test hijau sebelum mulai; baseline diukur
+- [ ] Pagar PG-01..10 dipatuhi — tidak ada test dihapus/dilonggarkan, tidak ada validasi/fitur dibuang tanpa izin user
+- [ ] Hasil dilaporkan dengan angka nyata ("tercapai X× dari target Y×"); sisa jarak dicatat
+- [ ] Gate approval dan keputusan user tetap dihormati
+
+---
+
 ## ✅ Output Fase 07
 
 Fase ini **tidak pernah selesai** dalam artian final. Output yang diharapkan:

@@ -6,11 +6,12 @@ Task: Execute the Wireframe & Mockup phase.
 
 Steps:
 1. Read the reference phase document
-2. Create wireframes and mockups for all pages
+2. Delusional prompting (DP-03, advisory, within the scope the user approved): wireframe the final form of every screen with all states (empty, loading, error, 10,000 rows), never a placeholder screen. Write each flow target as an extreme number with an invariant. Guardrails PG-01..10 are mandatory: lock the invariant with green tests first; never delete, skip or loosen a test to reach a target; measure baseline and result with the same command, machine and data at the stated scale (median of 3 runs) and report the real number ("reached 37x of a 100x target"); no benchmark-only shortcuts; chase only measured bottlenecks; never remove validation, error handling, security, tests, accessibility or translations; ask the user before changing the database schema, user-visible behaviour or data formats, or removing a feature; work in small commits on a branch and revert any commit that turns an invariant red; stop after 3 attempts in a row that gain under 10% and report, including what was sacrificed (must be nothing). User decisions, scope and approval gates still apply (standards/DELUSIONAL-PROMPTING.md, RULES #26).
+3. Create wireframes and mockups for all pages
    - Plan per page: proportional icons, data viz (dashboard >= 2 charts), "?" tour steps (wireframe/tour-plan.md), id/en/ja language switcher, password export dialog
    - Pass UX Heuristic gate (UX-01..11) before presenting
-3. Present for user approval
-4. Wait for approval before proceeding
-5. Update templates/progress.md with results
+4. Present for user approval
+5. Wait for approval before proceeding
+6. Update templates/progress.md with results
 
 Allowed tools: Read(*), Write(*), Edit(*), Bash(*)

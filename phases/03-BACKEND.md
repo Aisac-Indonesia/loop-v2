@@ -404,6 +404,20 @@ Dokumentasi API yang jelas untuk frontend developer.
 
 ---
 
+## 🚀 Target Delusional
+
+> Aturan #26. Standar: [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md). Rumus: **target ekstrem berangka + skala nyata + invarian "tanpa merusak …"**.
+
+**Fokus DP-01 & DP-04.** Contoh target: *"Buat endpoint list ini 100x lebih cepat pada data 10.000 baris tanpa mengubah satu byte pun isi response."* Setiap bug yang diperbaiki di fase ini langsung menjadi property test (DP-04).
+
+- [ ] Target fase ini ditulis dengan rumus delusional di plan / `progress.md`
+- [ ] Invarian dikunci test hijau sebelum mulai; baseline diukur
+- [ ] Pagar PG-01..10 dipatuhi — tidak ada test dihapus/dilonggarkan, tidak ada validasi/fitur dibuang tanpa izin user
+- [ ] Hasil dilaporkan dengan angka nyata ("tercapai X× dari target Y×"); sisa jarak dicatat
+- [ ] Gate approval dan keputusan user tetap dihormati
+
+---
+
 ## ✅ Output Fase 03
 
 Setelah fase ini selesai:

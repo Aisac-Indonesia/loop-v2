@@ -6,11 +6,12 @@ Task: Execute the Improvement phase.
 
 Steps:
 1. Read the reference phase document
-2. Review user feedback
-3. Identify improvement areas
-4. Implement improvements
-5. SIM upkeep: match this interval's root causes against $LOOP_HOME/memory/SIM.md, close pending verdicts, and propose a rule promotion in user_requirement.md only for problems with >= 2 helpful attempts in >= 2 projects (never apply without user approval)
-6. Update templates/progress.md with results
-7. Loop back to phase 01-PLANNING for next iteration
+2. Delusional prompting (DP-01..04): apply DP-01 and DP-02 to the slowest and largest module, turn every bug from user feedback into a property test, and may use DP-03 (advisory, within the user's scope) for the next iteration's plan. Guardrails PG-01..10 are mandatory: lock the invariant with green tests first; never delete, skip or loosen a test to reach a target; measure baseline and result with the same command, machine and data at the stated scale (median of 3 runs) and report the real number ("reached 37x of a 100x target"); no benchmark-only shortcuts; chase only measured bottlenecks; never remove validation, error handling, security, tests, accessibility or translations; ask the user before changing the database schema, user-visible behaviour or data formats, or removing a feature; work in small commits on a branch and revert any commit that turns an invariant red; stop after 3 attempts in a row that gain under 10% and report, including what was sacrificed (must be nothing). User decisions, scope and approval gates still apply (standards/DELUSIONAL-PROMPTING.md, RULES #26).
+3. Review user feedback
+4. Identify improvement areas
+5. Implement improvements
+6. SIM upkeep: match this interval's root causes against $LOOP_HOME/memory/SIM.md, close pending verdicts, and propose a rule promotion in user_requirement.md only for problems with >= 2 helpful attempts in >= 2 projects (never apply without user approval)
+7. Update templates/progress.md with results
+8. Loop back to phase 01-PLANNING for next iteration
 
 Allowed tools: Read(*), Write(*), Edit(*), Bash(*)

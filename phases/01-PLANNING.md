@@ -182,6 +182,20 @@ Breakdown fitur ke dalam task per fase:
 
 ---
 
+## 🚀 Target Delusional
+
+> Aturan #26. Standar: [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md). Rumus: **target ekstrem berangka + skala nyata + invarian "tanpa merusak …"**.
+
+**Anjuran DP-03 (di dalam lingkup yang disetujui user, PG-07).** Spec dan plan ditulis untuk **bentuk akhir paling ambisius** — abaikan estimasi waktu tim manusia dan jangan menulis "v1 yang disederhanakan". Yang dikerjakan tetap lingkup yang disetujui user (mis. MVP); bagian bentuk akhir di luar lingkup dicatat sebagai opsi untuk user, tidak dikerjakan sendiri. Setiap modul di spec punya minimal satu target DP berangka, berskala nyata, dengan invarian.
+
+- [ ] Target fase ini ditulis dengan rumus delusional di plan / `progress.md`
+- [ ] Invarian dikunci test hijau sebelum mulai; baseline diukur
+- [ ] Pagar PG-01..10 dipatuhi — tidak ada test dihapus/dilonggarkan, tidak ada validasi/fitur dibuang tanpa izin user
+- [ ] Hasil dilaporkan dengan angka nyata ("tercapai X× dari target Y×"); sisa jarak dicatat
+- [ ] Gate approval dan keputusan user tetap dihormati
+
+---
+
 ## ✅ Output Fase 01
 
 Setelah fase ini selesai:

@@ -7,13 +7,14 @@ Task: Execute Frontend development phase.
 Steps:
 1. Read the reference phase document
 2. Recall: read $LOOP_HOME/memory/SIM.md in full and apply relevant lessons; before changing any rule, phase doc, checklist, template, prompt or CLAUDE.md, log an attempt with a written prediction in SIM.md (rules: memory/README.md, RULES #25)
-3. Implement frontend code
-4. Integrate with backend API
-5. Follow UI/UX standards (sidebar 1 color icon, CRUD one page with drawer modal)
+3. Delusional prompting (DP-01, DP-02): "make this page load 100x faster on 10,000 rows without changing how it saves" and "delete half of this page's component code without breaking a single working feature". Guardrails PG-01..10 are mandatory: lock the invariant with green tests first; never delete, skip or loosen a test to reach a target; measure baseline and result with the same command, machine and data at the stated scale (median of 3 runs) and report the real number ("reached 37x of a 100x target"); no benchmark-only shortcuts; chase only measured bottlenecks; never remove validation, error handling, security, tests, accessibility or translations; ask the user before changing the database schema, user-visible behaviour or data formats, or removing a feature; work in small commits on a branch and revert any commit that turns an invariant red; stop after 3 attempts in a row that gain under 10% and report, including what was sacrificed (must be nothing). User decisions, scope and approval gates still apply (standards/DELUSIONAL-PROMPTING.md, RULES #26).
+4. Implement frontend code
+5. Integrate with backend API
+6. Follow UI/UX standards (sidebar 1 color icon, CRUD one page with drawer modal)
    - i18n id/en/ja + language switcher, proportional icons + charts, "?" driver.js tour, password-protected export (RULES #14-16)
    - Core Web Vitals techniques per standards/CORE-WEB-VITALS.md; component tests + Playwright smoke per standards/TESTING-TDD.md
    - "Privacy & My Data" page (consent, export, erasure) if personal data is processed (standards/DATA-PROTECTION-ID.md)
-6. Reflect: check each prediction against evidence (CI, tests, audit, user corrections), fill result + verdict + evidence in SIM.md; a root cause seen for the second time in any project opens or extends a P-xxx entry
-7. Update templates/progress.md with results
+7. Reflect: check each prediction against evidence (CI, tests, audit, user corrections), fill result + verdict + evidence in SIM.md; a root cause seen for the second time in any project opens or extends a P-xxx entry
+8. Update templates/progress.md with results
 
 Allowed tools: Read(*), Write(*), Edit(*), Bash(*)

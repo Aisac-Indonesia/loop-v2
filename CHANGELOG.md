@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.2.0] - Delusional Prompting
+
+Setiap target ditulis dalam bentuk paling ambisius yang masih bisa diukur: target ekstrem berangka + skala nyata + invarian.
+
+### Added
+- `standards/DELUSIONAL-PROMPTING.md` — rumus, pola baku DP-01..04, penerapan per fase, **pagar PG-01..10** (anti-curang: test tidak boleh dilonggarkan, ukur dengan cara sama, tanpa jalan pintas benchmark, hapus kode hanya yang aman, izin user untuk perubahan besar, revert bila invarian merah, batas usaha), property test, checklist DL-01..07
+- DP-01, DP-02, DP-04 **wajib**; DP-03 **anjuran** di dalam lingkup yang disetujui user
+- Aturan #26 **Delusional Prompting** di `RULES-OF-THE-GAME.md` (+ item di kedua checklist)
+- Seksi **🚀 Target Delusional** di `phases/01..07-*.md`
+- Langkah *Delusional prompting* di prompt fase `orchestrator/phase-prompts/01..07`
+
+### Changed
+- `workflowVersion` → `2.2.0`
+
 ## [2.1.0] - Self-Improvement Memory
 
 Loop V2 sekarang belajar dari pengalaman lintas proyek. Diadaptasi (versi ringan) dari *Self-Improvement Memory* — Google Cloud AI × Penn State, [arXiv 2611.18856](https://arxiv.org/abs/2611.18856).
