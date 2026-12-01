@@ -254,6 +254,26 @@ Lokasi kanonik: `$LOOP_HOME/memory/SIM.md` (folder Loop V2), bukan salinan di fo
 
 ---
 
+## 🚀 Aturan Ambisi (Delusional Prompting)
+
+### 26. Delusional Prompting — WAJIB
+**Ambisius soal target, ilmiah soal hasil.** Target yang dibuat loop — di spec, plan, prompt fase, dan brief subagent — ditulis dengan rumus **target ekstrem berangka + skala nyata + invarian**, lalu dibuktikan dengan cara yang tidak bisa diakali.
+
+- **Pola baku:**
+  - **DP-01** Performa: *"Buat waktu muat halaman ini 100x lebih cepat pada data 10.000 baris tanpa mengubah perilaku penyimpanan."*
+  - **DP-02** Kebersihan kode: *"Hapus setengah dari basis kode ini tanpa merusak satu pun fitur yang berjalan."*
+  - **DP-03** Perencanaan: *"Abaikan berapa lama tim manusia mengerjakannya atau fase v1 yang disederhanakan. Bangun langsung bentuk akhir yang paling ambisius."*
+  - **DP-04** Testing: *"Ubah setiap bug yang pernah kita perbaiki menjadi property test otomatis."*
+- **Kapan:** rencana & fitur baru (DP-03), setiap bug fix (DP-04), hambatan terukur (DP-01), audit & perbaikan (DP-04 → DP-02 → DP-01). Permintaan kecil yang jelas dari user dikerjakan persis seperti diminta — versi delusionalnya hanya ditawarkan. Tugas tanpa ukuran: jangan mengarang angka.
+- **Urutan aman:** DP-04 → DP-02 → DP-01 — kunci, sederhanakan, baru percepat.
+- **Agent tidak memotong ambisi; hanya user yang memotong lingkup.** Di dalam lingkup, langsung bentuk akhir — MVP = sedikit fitur, bukan fitur setengah jadi.
+- **Pagar PG-01..10:** baseline (test pengunci, benchmark, data fiktif) di-commit dulu di database terisolasi, tidak pernah production · test dan snapshot tidak dilemahkan demi target — dicek otomatis `scripts/dp-guard.sh` · tanpa jalan pintas benchmark · hapus hanya yang aman · perubahan besar = izin user · commit kecil, merah → revert · ukur dengan cara yang sama · **diverifikasi reviewer independen** · berhenti setelah 3 percobaan < 10%.
+- **Lapor apa adanya:** *"tercapai 37x dari target 100x"* adalah hasil sah; target tidak pernah diturunkan diam-diam.
+
+Detail, brief reviewer, dan checklist DL-01..06: [standards/DELUSIONAL-PROMPTING.md](standards/DELUSIONAL-PROMPTING.md).
+
+---
+
 ## ⚡ Aturan Eksekusi (Temuan Massal)
 
 ### 27. Satu Tiket per Modul untuk Temuan Massal — WAJIB
@@ -276,6 +296,7 @@ Bila temuan menumpuk — ratusan sampai ribuan, dari code review, audit Fase 05,
 - [ ] Folder project sudah di-setup
 - [ ] Loop workflow sudah siap
 - [ ] `memory/SIM.md` sudah dibaca; pelajaran yang relevan untuk stack/proyek ini dicatat
+- [ ] Spec mengusulkan bentuk akhir paling ambisius (DP-03) dan target DP berangka untuk bagian yang terukur; lingkup dipotong hanya oleh user
 - [ ] Skrining DPIA dijawab, ROPA awal dibuat, kebutuhan DPO diputuskan (aturan #19)
 - [ ] Tier SLO project disepakati dengan user (aturan #18)
 
@@ -323,4 +344,5 @@ Bila temuan menumpuk — ratusan sampai ribuan, dari code review, audit Fase 05,
 - [ ] **Core Web Vitals** semua halaman yang diukur lulus — [standards/CORE-WEB-VITALS.md](standards/CORE-WEB-VITALS.md)
 - [ ] **Testing:** CI test + coverage gate hijau — [standards/TESTING-TDD.md](standards/TESTING-TDD.md)
 - [ ] **Twelve-Factor:** TF-III (nol secret di kode, `.env.example` lengkap) — [standards/TWELVE-FACTOR.md](standards/TWELVE-FACTOR.md)
+- [ ] Delusional Prompting DL-01..06 lulus — `dp-guard.sh` PASSED, angka diulang reviewer independen (SAH), setiap bug fix punya test merah-sebelum-hijau
 - [ ] User sudah approve deployment

@@ -11,6 +11,19 @@ Temuan yang menumpuk (ratusan sampai ribuan) dikerjakan per fitur/modul dalam sa
 ### Catatan
 - Nomor Aturan #26 dan versi 2.2.0 dicadangkan untuk Delusional Prompting yang sedang disiapkan.
 
+## [2.2.0] - Delusional Prompting
+
+Ambisius soal target, ilmiah soal hasil: target ditulis sebagai target ekstrem berangka + skala nyata + invarian, lalu dibuktikan dengan cara yang tidak bisa diakali.
+
+### Added
+- `standards/DELUSIONAL-PROMPTING.md` — rumus, pola baku DP-01..04, kapan dipakai, urutan aman DP-04 → DP-02 → DP-01, pagar PG-01..10, brief reviewer independen, property test merah-sebelum-hijau, evaluasi aturan, checklist DL-01..06
+- `scripts/dp-guard.sh` — pemeriksa otomatis: gagal bila file test dihapus, ada `skip`/`only` baru, jumlah assertion turun, atau snapshot berubah; baris assertion yang diubah ditandai untuk direview
+- Aturan #26 **Delusional Prompting** di `RULES-OF-THE-GAME.md` (+ item di kedua checklist)
+- Seksi **🚀 Target Delusional** di `phases/01..07-*.md` dan langkah *Delusional prompting* di `orchestrator/phase-prompts/01..07`
+
+### Catatan
+- Memakai nomor Aturan dan versi yang dicadangkan di 2.3.0; `workflowVersion` tetap `2.3.0`.
+
 ## [2.1.0] - Self-Improvement Memory
 
 Loop V2 sekarang belajar dari pengalaman lintas proyek. Diadaptasi (versi ringan) dari *Self-Improvement Memory* — Google Cloud AI × Penn State, [arXiv 2611.18856](https://arxiv.org/abs/2611.18856).

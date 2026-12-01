@@ -295,6 +295,16 @@ Setelah audit selesai, buat laporan:
 
 ---
 
+## 🚀 Target Delusional
+
+> Aturan #26 · [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md) · rumus: **target ekstrem berangka + skala nyata + invarian** · pagar PG-01..10 · `$LOOP_HOME/scripts/dp-guard.sh <baseline>`
+
+Urutan aman pada seluruh basis kode: **DP-04** *"Ubah setiap bug yang pernah kita perbaiki menjadi property test otomatis."* (telusuri commit `fix:` dan tabel *Issue & Blocker*) → **DP-02** *"Hapus setengah dari basis kode ini tanpa merusak satu pun fitur yang berjalan."* (hanya yang aman, PG-05) → **DP-01** pada hambatan yang tersisa.
+
+- [ ] Laporan audit memuat jumlah bug lama vs yang sudah punya test, baris sebelum/sesudah per kategori, angka DP-01, hasil `dp-guard.sh`, dan vonis reviewer
+
+---
+
 ## ✅ Output Fase 05
 
 Setelah fase ini selesai:

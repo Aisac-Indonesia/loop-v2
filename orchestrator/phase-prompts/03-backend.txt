@@ -7,9 +7,10 @@ Task: Execute Backend development phase.
 Steps:
 1. Read the reference phase document
 2. Recall: read $LOOP_HOME/memory/SIM.md in full and apply relevant lessons; before changing any rule, phase doc, checklist, template, prompt or CLAUDE.md, log an attempt with a written prediction in SIM.md (rules: memory/README.md, RULES #25)
-3. Implement backend code following modular monolith
-4. No hardcoded dummy data — all via database
-5. Follow Sainskerta database rules
+3. Delusional prompting: every bug fix gets a property test proven red before the fix (DP-04); once a module is green, chase only measured bottlenecks with DP-01, e.g. "make this list endpoint 100x faster on 10,000 rows without changing a single byte of its response". Guardrails PG-01..10: commit a baseline first (locking tests, snapshots, benchmark, fictional seed data) on an isolated database, never production; never delete, skip or loosen tests or rewrite snapshots to reach a target (only tests of deleted dead code may go, with the user's approval), and run $LOOP_HOME/scripts/dp-guard.sh <baseline> before claiming a result; no benchmark-only shortcuts; delete only dead code, duplication and unused dependencies; ask the user before removing a feature or changing the schema, user-visible behaviour or data formats; only the user trims scope; small commits, and revert any commit that turns an invariant red; have a fresh reviewer (a new subagent without your reasoning, or the user) re-run the numbers; report real numbers ("reached 37x of a 100x target"); stop after 3 attempts in a row that gain under 10%. Small, clear user requests are done exactly as asked; never invent numbers for work that cannot be measured. Details: standards/DELUSIONAL-PROMPTING.md (RULES #26).
+4. Implement backend code following modular monolith
+5. No hardcoded dummy data — all via database
+6. Follow Sainskerta database rules
    - English-only identifiers/comments/table names (RULES #15)
    - Supply-chain baseline per standards/SUPPLY-CHAIN-SECURITY.md (RULES #17)
    - Export endpoints with optional password per standards/EXPORT-STANDARDS.md
@@ -18,7 +19,7 @@ Steps:
    - No secrets/config in code (TF-III) per standards/TWELVE-FACTOR.md
    - Data-subject-rights endpoints, consent, retention hard-delete/anonymization job per standards/DATA-PROTECTION-ID.md (RULES #19)
    - /api/health + structured JSON logging per standards/SRE-RELIABILITY.md (RULES #18)
-6. Reflect: check each prediction against evidence (CI, tests, audit, user corrections), fill result + verdict + evidence in SIM.md; a root cause seen for the second time in any project opens or extends a P-xxx entry
-7. Update templates/progress.md with results
+7. Reflect: check each prediction against evidence (CI, tests, audit, user corrections), fill result + verdict + evidence in SIM.md; a root cause seen for the second time in any project opens or extends a P-xxx entry
+8. Update templates/progress.md with results
 
 Allowed tools: Read(*), Write(*), Edit(*), Bash(*)

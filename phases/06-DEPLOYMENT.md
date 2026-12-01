@@ -282,6 +282,16 @@ curl -s -o /dev/null -w "%{http_code}\n" -X POST https://project.com/api/auth/re
 
 ---
 
+## 🚀 Target Delusional
+
+> Aturan #26 · [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md) · rumus: **target ekstrem berangka + skala nyata + invarian** · pagar PG-01..10 · `$LOOP_HOME/scripts/dp-guard.sh <baseline>`
+
+Rumus untuk deploy dan pemulihan: *"Deploy dari nol ke production dengan satu perintah, tanpa langkah manual dan tanpa downtime."* dan *"Pulihkan seluruh data dari backup 10x lebih cepat dari sekarang tanpa kehilangan satu baris pun."* Latihan pemulihan selalu di salinan, tidak pernah menimpa production.
+
+- [ ] Target deploy dan pemulihan tercatat dengan angka; latihan pemulihan dilakukan di salinan
+
+---
+
 ## ✅ Output Fase 06
 
 Setelah fase ini selesai:

@@ -478,6 +478,16 @@ Detail: [standards/DATA-PROTECTION-ID.md](../standards/DATA-PROTECTION-ID.md) §
 
 ---
 
+## 🚀 Target Delusional
+
+> Aturan #26 · [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md) · rumus: **target ekstrem berangka + skala nyata + invarian** · pagar PG-01..10 · `$LOOP_HOME/scripts/dp-guard.sh <baseline>`
+
+**DP-04** untuk setiap bug. **DP-01** pada halaman yang terukur paling lambat: *"Buat waktu muat halaman ini 100x lebih cepat pada data 10.000 baris tanpa mengubah perilaku penyimpanan."*
+
+- [ ] Setiap bug fix punya test merah-sebelum-hijau; hasil DP-01 tercatat dengan angka, `dp-guard.sh` PASSED, vonis reviewer SAH
+
+---
+
 ## ✅ Output Fase 04
 
 Setelah fase ini selesai:

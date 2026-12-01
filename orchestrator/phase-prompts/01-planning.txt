@@ -7,12 +7,13 @@ Task: Execute the Planning phase.
 Steps:
 1. Read the reference phase document
 2. Recall: read $LOOP_HOME/memory/SIM.md in full and apply relevant lessons; before changing any rule, phase doc, checklist, template, prompt or CLAUDE.md, log an attempt with a written prediction in SIM.md (rules: memory/README.md, RULES #25)
-3. Analyze requirements from user_requirement.md
-4. Break down architecture and components
-5. Create detailed implementation plan
+3. Delusional prompting (DP-03): propose the most ambitious final form by default; ignore how long a human team would take and never propose a throwaway v1. Add an AI effort estimate; only the user trims scope, and what is cut is listed as options. For measurable parts, put DP targets (number + real scale + invariant) and a benchmark plan on fictional data in the spec. Guardrails PG-01..10: commit a baseline first (locking tests, snapshots, benchmark, fictional seed data) on an isolated database, never production; never delete, skip or loosen tests or rewrite snapshots to reach a target (only tests of deleted dead code may go, with the user's approval), and run $LOOP_HOME/scripts/dp-guard.sh <baseline> before claiming a result; no benchmark-only shortcuts; delete only dead code, duplication and unused dependencies; ask the user before removing a feature or changing the schema, user-visible behaviour or data formats; only the user trims scope; small commits, and revert any commit that turns an invariant red; have a fresh reviewer (a new subagent without your reasoning, or the user) re-run the numbers; report real numbers ("reached 37x of a 100x target"); stop after 3 attempts in a row that gain under 10%. Small, clear user requests are done exactly as asked; never invent numbers for work that cannot be measured. Details: standards/DELUSIONAL-PROMPTING.md (RULES #26).
+4. Analyze requirements from user_requirement.md
+5. Break down architecture and components
+6. Create detailed implementation plan
    - DPIA screening (7 questions), initial docs/ROPA.md, DPO decision per standards/DATA-PROTECTION-ID.md (RULES #19)
    - Agree SLO tier (standards/SRE-RELIABILITY.md) and ASVS level per module (standards/OWASP-ASVS.md)
-6. Reflect: check each prediction against evidence (CI, tests, audit, user corrections), fill result + verdict + evidence in SIM.md; a root cause seen for the second time in any project opens or extends a P-xxx entry
-7. Update templates/progress.md with results
+7. Reflect: check each prediction against evidence (CI, tests, audit, user corrections), fill result + verdict + evidence in SIM.md; a root cause seen for the second time in any project opens or extends a P-xxx entry
+8. Update templates/progress.md with results
 
 Allowed tools: Read(*), Write(*), Edit(*), Bash(*)

@@ -404,6 +404,16 @@ Dokumentasi API yang jelas untuk frontend developer.
 
 ---
 
+## 🚀 Target Delusional
+
+> Aturan #26 · [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md) · rumus: **target ekstrem berangka + skala nyata + invarian** · pagar PG-01..10 · `$LOOP_HOME/scripts/dp-guard.sh <baseline>`
+
+**DP-04** untuk setiap bug: property test yang terbukti merah sebelum fix. **DP-01** setelah modul hijau, hanya pada endpoint yang terukur lambat, mis. *"Buat endpoint list ini 100x lebih cepat pada data 10.000 baris tanpa mengubah satu byte pun isi response."* Data fiktif dari seeder, di database terisolasi.
+
+- [ ] Setiap bug fix punya test merah-sebelum-hijau; hasil DP-01 tercatat dengan angka, `dp-guard.sh` PASSED, vonis reviewer SAH
+
+---
+
 ## ✅ Output Fase 03
 
 Setelah fase ini selesai:

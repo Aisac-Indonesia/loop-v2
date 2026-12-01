@@ -232,6 +232,16 @@ User WAJIB approve mockup sebelum coding dimulai.
 
 ---
 
+## 🚀 Target Delusional
+
+> Aturan #26 · [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md) · rumus: **target ekstrem berangka + skala nyata + invarian** · pagar PG-01..10 · `$LOOP_HOME/scripts/dp-guard.sh <baseline>`
+
+**DP-03.** Mockup menggambar **bentuk akhir** setiap layar dengan semua state — kosong, memuat, error, data 10.000 baris — bukan layar sementara. Target alur ditulis dengan rumus, mis. *"Setiap alur utama selesai dalam ≤ 3 klik tanpa menghilangkan satu pun field wajib."* User menyetujuinya di gate.
+
+- [ ] Mockup bentuk akhir lengkap dengan semua state disetujui user di gate
+
+---
+
 ## ✅ Output Fase 02
 
 Setelah fase ini selesai:

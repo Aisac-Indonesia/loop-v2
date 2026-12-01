@@ -182,6 +182,16 @@ Breakdown fitur ke dalam task per fase:
 
 ---
 
+## 🚀 Target Delusional
+
+> Aturan #26 · [DELUSIONAL-PROMPTING.md](../standards/DELUSIONAL-PROMPTING.md) · rumus: **target ekstrem berangka + skala nyata + invarian** · pagar PG-01..10 · `$LOOP_HOME/scripts/dp-guard.sh <baseline>`
+
+**DP-03.** Usulan default adalah **bentuk akhir paling ambisius** — abaikan estimasi waktu tim manusia dan jangan mengusulkan v1 yang nanti dibuang. Sertakan perkiraan usaha versi AI; **hanya user yang memotong lingkup** (Aturan #10), dan bagian yang dipotong dicatat sebagai opsi. Untuk bagian yang terukur, spec memuat target DP (angka + skala nyata + invarian) dan rencana benchmark dengan data fiktif di database terisolasi.
+
+- [ ] Spec memuat usulan bentuk akhir + perkiraan usaha AI, keputusan lingkup dari user, dan target DP + rencana benchmark untuk bagian yang terukur
+
+---
+
 ## ✅ Output Fase 01
 
 Setelah fase ini selesai:
