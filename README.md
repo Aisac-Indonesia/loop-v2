@@ -201,3 +201,52 @@ MIT — Open source untuk project development.
 ---
 
 *Dibuat untuk Sainskerta Solusi Nusantara • 2026*
+
+---
+
+<!-- GRAPHIFY:START -->
+## Architecture & Code Graph (Graphify)
+
+> **For AI Agents & Engineers:** Start here before grepping the repository. Read [`docs/architecture/GRAPH_REPORT.md`](docs/architecture/GRAPH_REPORT.md) or query [`graphify-out/graph.json`](graphify-out/graph.json) to trace dependencies and blast radius with minimal context tokens.
+
+| Metric | Value |
+|---|---|
+| **Code Files Indexed** | 46 files (~12,509 LoC, avg 272 LoC/file) |
+| **AST Knowledge Graph** | 914 nodes · 1,118 edges · 66 communities |
+| **Import Cycles** | 0 |
+| **Graph Snapshot Commit** | `e01b432` (2026-12-21) |
+
+### Layer Breakdown
+| Layer | Files | LoC |
+|---|---:|---:|
+| **App / Root** | 39 | 11,799 |
+| **Scripts / CLI** | 6 | 523 |
+| **Tests** | 1 | 187 |
+
+### Top God Nodes (Highest Blast Radius)
+| Symbol | File | Connections |
+|---|---|---:|
+| `RULES-OF-THE-GAME.md` | `RULES-OF-THE-GAME.md` | 38 |
+| `TWELVE-FACTOR.md` | `standards/TWELVE-FACTOR.md` | 28 |
+| `05-AUDIT.md` | `phases/05-AUDIT.md` | 25 |
+| `03-BACKEND.md` | `phases/03-BACKEND.md` | 22 |
+| `DATA-PROTECTION-ID.md` | `standards/DATA-PROTECTION-ID.md` | 22 |
+| `OWASP-ASVS.md` | `standards/OWASP-ASVS.md` | 21 |
+| `01-PLANNING.md` | `phases/01-PLANNING.md` | 20 |
+| `SRE-RELIABILITY.md` | `standards/SRE-RELIABILITY.md` | 20 |
+
+### Artifacts & Quick Agent Commands
+- **Human & Agent Report:** [`docs/architecture/GRAPH_REPORT.md`](docs/architecture/GRAPH_REPORT.md)
+- **Interactive Offline Graph (HTML):** [`docs/architecture/code_graph_report.html`](docs/architecture/code_graph_report.html)
+- **Queryable Graph JSON:** [`graphify-out/graph.json`](graphify-out/graph.json)
+
+```bash
+# Refresh AST graph locally (zero LLM cost)
+graphify update . --force
+
+# Query connections / blast radius without full-repo grep
+graphify explain "<SymbolName>" --graph graphify-out/graph.json
+graphify affected "<SymbolName>" --graph graphify-out/graph.json
+graphify path "<FromNode>" "<ToNode>" --graph graphify-out/graph.json
+```
+<!-- GRAPHIFY:END -->

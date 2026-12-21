@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Code Graph & Architecture — Aisac-Indonesia/loop-v2</title>
+<style>
+  :root {
+    --bg: #0d1117; --card: #161b22; --card2: #0f141b; --border: #2b323c;
+    --fg: #e6edf3; --muted: #8b949e; --primary: #2ea043; --primary-fg: #ffffff;
+    --warn: #d29922; --err: #f85149; --accent: #58a6ff;
+    --c1: #2ea043; --c2: #d29922; --c3: #58a6ff; --c4: #bc8cff;
+    --c5: #f778ba; --c6: #39c5cf; --c7: #f85149; --c8: #8b949e;
+  }
+  [data-theme="light"] {
+    --bg: #f6f8fa; --card: #ffffff; --card2: #f0f3f6; --border: #d0d7de;
+    --fg: #1f2328; --muted: #59636e; --primary: #1f883d; --primary-fg: #ffffff;
+    --warn: #9a6700; --err: #cf222e; --accent: #0969da;
+    --c1: #1f883d; --c2: #bf8700; --c3: #0969da; --c4: #8250df;
+    --c5: #bf3989; --c6: #0e7490; --c7: #cf222e; --c8: #59636e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--fg); font-size: 14px; line-height: 1.5; }
+  .wrap { max-width: 1320px; margin: 0 auto; padding: 18px 20px 36px; display: flex; flex-direction: column; gap: 16px; }
+  header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+  h2 { font-size: 14px; font-weight: 600; }
+  .sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+  .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+  .badge.ok { border-color: var(--primary); color: var(--primary); }
+  .btn { font-size: 12px; padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); color: var(--fg); cursor: pointer; }
+  .btn:hover { border-color: var(--primary); }
+  .btn.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+  .kpi-lbl { font-size: 11px; color: var(--muted); }
+  .kpi-val { font-size: 21px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .kpi-sub { font-size: 11px; color: var(--muted); }
+  .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
+  .panel { display: none; flex-direction: column; gap: 14px; }
+  .panel.show { display: flex; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  input[type=search] { background: var(--card2); border: 1px solid var(--border); color: var(--fg); border-radius: 8px; padding: 6px 10px; font-size: 12px; width: 240px; max-width: 100%; outline: none; }
+  input[type=search]:focus { border-color: var(--primary); }
+  .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .pill { font-size: 11px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border); background: var(--card2); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+  .pill.active { background: var(--primary); color: var(--primary-fg); border-color: var(--primary); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .graph-grid { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 12px; }
+  @media (max-width: 960px) { .graph-grid { grid-template-columns: 1fr; } }
+  .canvas-box { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 540px; touch-action: none; }
+  .canvas-hud { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; justify-content: space-between; pointer-events: none; gap: 8px; flex-wrap: wrap; }
+  .hud-pill { font-size: 11px; padding: 3px 8px; border-radius: 6px; background: var(--bg); opacity: 0.92; border: 1px solid var(--border); color: var(--muted); font-family: ui-monospace, monospace; }
+  .inspector { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; max-height: 540px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+  .bar-row { margin-bottom: 10px; }
+  .bar-top { display: flex; justify-content: space-between; font-size: 12px; gap: 8px; margin-bottom: 4px; }
+  .bar-track { width: 100%; height: 7px; border-radius: 999px; background: var(--border); overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .nav-item { width: 100%; text-align: left; font-size: 11px; padding: 4px 8px; margin-bottom: 4px; border-radius: 6px; border: 1px solid var(--border); background: var(--card2); color: var(--fg); cursor: pointer; display: flex; justify-content: space-between; gap: 6px; }
+  .nav-item:hover { border-color: var(--primary); }
+  .chip { font-size: 11px; padding: 2px 7px; border-radius: 5px; background: var(--card2); border: 1px solid var(--border); font-family: ui-monospace, monospace; display: inline-block; margin: 2px 3px 2px 0; }
+  .stat-mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+  .stat-mini > div { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 6px; font-size: 11px; }
+  .stat-mini b { display: block; font-size: 14px; margin-top: 2px; }
+  .comm-card { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: left; cursor: pointer; color: var(--fg); }
+  .comm-card:hover { border-color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="badges">
+        <span class="badge">Aisac-Indonesia/loop-v2</span>
+        <span class="badge ok">Graphify AST · 100% Offline HTML</span>
+        <span class="badge">Commit e01b432</span>
+      </div>
+      <h1>Peta Coding &amp; Arsitektur — loop-v2</h1>
+      <div class="sub">Dibuat otomatis via Graphify Tree-sitter AST (2026-12-21) · Klik node untuk cek blast radius &amp; simbol AST.</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <button id="themeBtn" class="btn" type="button">Light / Dark</button>
+    </div>
+  </header>
+
+  <section class="kpis" id="kpiGrid"></section>
+
+  <nav class="tabs">
+    <button class="btn active tab-btn" data-tab="graph" type="button">1. Grafik Coding Interaktif</button>
+    <button class="btn tab-btn" data-tab="gods" type="button">2. God Nodes &amp; Aliran Layer</button>
+    <button class="btn tab-btn" data-tab="comms" type="button">3. Komunitas &amp; Daftar File</button>
+  </nav>
+
+  <section id="tab-graph" class="panel show">
+    <div class="card">
+      <div class="toolbar">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="modeLayered" class="btn active" type="button">Mode Layer (Arsitektur)</button>
+          <button id="modeForce" class="btn" type="button">Mode Force-Directed</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <input id="searchBox" type="search" placeholder="Cari file / simbol AST..." />
+          <button id="zoomIn" class="btn" type="button">+</button>
+          <button id="zoomOut" class="btn" type="button">−</button>
+          <button id="zoomReset" class="btn" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="pills" id="layerPills"></div>
+    </div>
+
+    <div class="graph-grid">
+      <div class="canvas-box">
+        <canvas id="cv"></canvas>
+        <div class="canvas-hud">
+          <span class="hud-pill">Klik node: inspeksi · Drag: geser · Scroll: zoom</span>
+          <span class="hud-pill" id="hudCount"></span>
+        </div>
+      </div>
+      <aside class="inspector">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:8px;">
+          <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:var(--muted);">Inspektor Node</span>
+          <button id="clearSel" class="btn" style="display:none;padding:2px 7px;font-size:11px;" type="button">Reset</button>
+        </div>
+        <div id="inspBody" style="font-size:12px;"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="tab-gods" class="panel">
+    <div class="grid2">
+      <div class="card">
+        <h2>Top God Nodes (Abstraksi Paling Sentral)</h2>
+        <div class="sub" style="margin-bottom:12px;">Perubahan pada simbol ini berdampak luas ke seluruh codebase.</div>
+        <div id="godList"></div>
+      </div>
+      <div class="card">
+        <h2>Dependensi Antar-Layer</h2>
+        <div class="sub" style="margin-bottom:12px;">Aliran impor &amp; pemanggilan lintas layer berdasarkan AST Graphify.</div>
+        <div id="crossList"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-comms" class="panel">
+    <div class="card">
+      <h2>Komunitas Kode (Louvain Clustering)</h2>
+      <div class="sub" style="margin-bottom:12px;">Klik komunitas untuk memfilter node-nya di tab Grafik Coding Interaktif.</div>
+      <div class="grid3" id="commGrid"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const STATS = {"files":46,"total_loc":12509,"avg_loc":272,"max_loc":2283,"ast_nodes":914,"ast_edges":1118,"communities":66,"cycles":0,"commit":"e01b432","generated_at":"2026-12-21"};
+const DATA = {"files":[["CHANGELOG.md","App / Root",65,0,0,23,["Added","Catatan","Changed","Changelog","Preserved (from V1)","[2.0.0] - 2026-07-24","[2.1.0] - Self-Improvement Memory","[2.2.0] - Delusional Prompting"]],["CLI.md","App / Root",250,0,3,16,["CLI.md — Sainskerta Loop Workflow Command Guide","Debug Mode","Fase Jumping","Inject Multiple Requirements","⏸️ Pause Loop","▶️ Resume Loop","💬 OpenClaw WhatsApp Commands","📊 Cek Progress"]],["DECISION-TREE.md","App / Root",69,0,0,60,["Aturan","Decision Tree","Flow Eksekusi","Goal vs Loop — Decision Tree"]],["FLOW.md","App / Root",2283,1,3,28,["1. Framework Default","2. Database Default","3. Deployment Default","4. Jika User Minta Lain (Override)","5. Catatan untuk AI","6. Kapan Auto-Fill Tidak Berlaku","AI Auto-Fill Rules","Approval Flow Detail"]],["MIGRATION.md","App / Root",62,1,0,32,["For Existing V1 Projects","For New Projects","Migrating from V1 to V2","Rollback","Step 1: Copy V2 workflow alongside your project","Step 2: Copy your project files","Step 3: Initialize state","Step 4: Set current phase"]],["README.md","App / Root",203,0,5,25,["Manual (via bash scripts)","Sainskerta Loop V2 — TaskFlow Edition","Via Claude Code","Via OpenClaw (TaskFlow orchestration)","✨ What's New in V2","🌐 Integrasi AI Provider","🎨 Brand & Promotion Kit","🏗️ 8 Fase"]],["RULES-OF-THE-GAME.md","App / Root",348,18,19,4,["1. Modular Monolith — WAJIB","10. Semua Keputusan Arsitektur dari User","11. Audit Wajib Sebelum Deploy","12. UX Heuristic Benchmark ≥ 9.0/10 — WAJIB","13. Cloudflare Edge Security & Anti-Abuse — WAJIB","14. Internationalization (i18n) — 3 Bahasa — WAJIB","15. Code Language Standard — English Only untuk Kode — WAJIB","16. Ikon Proporsional & Data Visualization — WAJIB"]],["SKILL.md","App / Root",887,1,1,1,["1. Memulai Project Baru","10. Kirim Perintah Langsung ke AI (Prompt Injection)","2. Inject Requirement","3. Cek Progress Project","4. Approve Fase / Lanjut","5. Reject / Minta Revisi","6. Interupsi / Perintah Baru di Tengah Jalan","7. List Semua Project"]],["TEMPLATE-ARCHITECTURE.md","App / Root",131,4,4,30,["1. Framework Backend","2. Framework Frontend","3. Database","4. Deployment","5. Domain & SSL","6. Integrasi AI","7. Fitur Tambahan","Petunjuk Penggunaan"]],["memory/README.md","App / Root",157,7,0,24,["Apa yang masuk SIM — dan yang tidak","Aturan menulis","Contoh pengisian (ilustrasi, bukan data nyata)","File","Kapan menulis","Kenapa ada SIM","Lokasi kanonik","Perawatan (Fase 07, berkala)"]],["memory/SIM.md","App / Root",18,4,1,3,["Indeks","Masalah","Self-Improvement Memory — Sainskerta Loop V2"]],["orchestrator/flow-plan.yaml","App / Root",41,0,0,51,["depends_on","id","name","needs_approval","phases","prompt_file"]],["phases/00-PREREQUISITES.md","App / Root",137,1,6,33,["Fase 00: Prerequisites","□ 1. Database Access dari User","□ 2. Framework & Target Deployment dari User","□ 3. Requirement Dasar","□ 4. Setup Environment","□ 5. Setup Version Control","□ 6. Install Workflow Files","▶️ Lanjut ke Fase 01"]],["phases/01-PLANNING.md","App / Root",227,6,13,19,["Fase 01: Planning","Langkah 1: Analisa Requirement","Langkah 2: Breakdown Arsitektur","Langkah 3: Tanya Jawab dengan User","Langkah 3b: Skrining Data Pribadi (DPIA), Tier SLO & Level ASVS (WAJIB)","Langkah 4: Buat Project Structure","Langkah 5: Setup Environment Detail","Langkah 6: Buat Roadmap"]],["phases/02-WIREFRAME-AUDIT.md","App / Root",276,4,6,20,["Fase 02: Wireframe & Audit","Langkah 1: Buat Wireframe .html (Low Fidelity)","Langkah 1b: UX Heuristic Self-Score Wireframe (WAJIB)","Langkah 2: Loop Audit Wireframe","Langkah 3: Iterasi Wireframe","Langkah 4: Upgrade ke Mockup (High Fidelity)","Langkah 4b: UX Heuristic Self-Score Mockup (WAJIB)","Langkah 5: Audit Mockup"]],["phases/03-BACKEND.md","App / Root",457,10,11,17,["Fase 03: Backend Development","Langkah 0: Setup Dependency & CI Supply-Chain (WAJIB)","Langkah 1: Migration Database","Langkah 2: Models & Relations (Tanpa FK)","Langkah 3: Repository Pattern","Langkah 4: Service Layer","Langkah 5: Controllers","Langkah 6: Auth & Middleware"]],["phases/04-FRONTEND.md","App / Root",531,4,13,8,["Fase 04: Frontend Development","Langkah 10: Dialog Export dengan Password (jika ada fitur export)","Langkah 11: Core Web Vitals sejak Awal (WAJIB)","Langkah 12: Test Frontend (WAJIB)","Langkah 13: Halaman \"Privasi & Data Saya\" (WAJIB bila ada data pribadi)","Langkah 1: Setup Frontend Project","Langkah 2: Sidebar Layout dengan 1 Color Icon","Langkah 3: CRUD Pages (List + Right Modal)"]],["phases/05-AUDIT.md","App / Root",347,10,14,7,["Fase 05: Audit","□ 1. Security Check","□ 10. Core Web Vitals","□ 11. OWASP ASVS (Keamanan Aplikasi)","□ 12. Testing & Coverage Gate (TDD)","□ 13. Pelindungan Data Pribadi","□ 14. Twelve-Factor & Config Hygiene","□ 15. Temuan Massal → Satu Tiket per Modul (Aturan #27)"]],["phases/06-DEPLOYMENT.md","App / Root",324,7,8,12,["Fase 06: Deployment","Langkah 1: Build Production","Langkah 2: Deploy ke Target","Langkah 3: Setup Domain & SSL","Langkah 4: Setup Environment Variables","Langkah 5: Backup Database","Langkah 6: Health Check Endpoint","Langkah 7: Monitoring Setup"]],["phases/07-IMPROVEMENT.md","App / Root",221,2,6,9,["Bulanan","Fase 07: Improvement","Harian","Langkah 1: Monitoring Error Logs","Langkah 2: Performance Tuning","Langkah 3: Feature Requests","Langkah 4: Security Updates","Langkah 5: Backup Routine"]],["scripts/dp-guard.sh","Scripts / CLI",136,0,0,48,["allowed()","dp-guard.sh script","fail()","indent()","ok()","removal_ok()","sum_counts()"]],["scripts/phase-runner.sh","Scripts / CLI",88,0,0,61,["LOOP_HOME","help()","phase-runner.sh script","run_claude()"]],["scripts/resume.sh","Scripts / CLI",76,1,0,52,["help()","phase_status()","resume.sh script"]],["scripts/run-flow.sh","Scripts / CLI",51,0,1,52,["help()","run-flow.sh script"]],["scripts/state.sh","Scripts / CLI",104,0,0,34,["advance()","get()","help()","init()","log()","resume_phase()","set_field()","state.sh script"]],["scripts/wait-for-approval.sh","Scripts / CLI",68,0,0,63,["help()","mtime()","wait-for-approval.sh script"]],["standards/AI-PROVIDERS.md","App / Root",484,6,3,35,["1. OpenAI","10. Reka AI","2. Anthropic (Claude)","3. Google (Gemini)","4. Meta (Llama)","5. DeepSeek","6. Mistral AI","7. Cohere"]],["standards/CORE-WEB-VITALS.md","App / Root",155,3,5,27,["CORE-WEB-VITALS.md — Standar Performa Frontend Terukur (LCP, INP, CLS)","CWV-01 — Lighthouse CI atau PageSpeed Insights API","CWV-02 — Lab vs Field","CWV-03 — Catat Skor & Perbaiki Sebelum Go-Live","Code-Splitting","Memperbaiki CLS (≤ 0.1)","Memperbaiki INP (≤ 200 ms)","Memperbaiki LCP (≤ 2.5 s)"]],["standards/DATA-PROTECTION-ID.md","App / Root",325,11,10,21,["1️⃣ Consent (Persetujuan)","2️⃣ Retention (Retensi) & Penghapusan","3️⃣ ROPA — Records of Processing Activities (Perekaman Kegiatan Pemrosesan)","4️⃣ DPIA — Data Protection Impact Assessment (Penilaian Dampak Pelindungan Data Pribadi)","5️⃣ Hak Subjek Data — Mekanisme UI/API Nyata, Bukan Halaman Kebijakan Saja","6️⃣ Breach Discovery & Reporting (Kegagalan Pelindungan Data Pribadi)","7️⃣ DPO — Pejabat/Petugas Pelindungan Data Pribadi","DATA-PROTECTION-ID.md — Kepatuhan Pelindungan Data Pribadi Indonesia (UU PDP 27/2022 + PP 33/2026)"]],["standards/DATABASE-RULES.md","App / Root",363,10,6,6,["1. Jangan Terkunci ke Satu Provider — WAJIB","1. No Foreign Key Constraints — WAJIB","2. Engine Database yang Didukung","2. Soft Delete Wajib","3. Migration Harus Multi-Engine — WAJIB","3. Timestamps Wajib","4. Konfigurasi .env Harus Ditukar Tanpa Ubah Kode","4. Migration Wajib"]],["standards/DELUSIONAL-PROMPTING.md","App / Root",183,8,1,18,["Contoh permintaan langsung","DELUSIONAL PROMPTING — Ambisius soal Target, Ilmiah soal Hasil","DP-03, lingkup, dan MVP","✅ Checklist DL-01..06","🎯 Kenapa","📊 Evaluasi Aturan Ini (Fase 07)","📝 Format di Plan","🔁 Urutan Aman: Kunci → Sederhanakan → Percepat"]],["standards/EXPORT-STANDARDS.md","App / Root",142,7,6,41,["DOCX","EXPORT-STANDARDS.md — Standar Export DOCX / PDF / XLSX (Password-Protected)","PDF","XLSX","✅ Checklist Export","📚 Library per Format (terverifikasi Nov 2026)","🔌 API","🔗 Referensi"]],["standards/ISO-27001-27701.md","App / Root",119,5,9,44,["Empat Tema Annex A","ISO-27001-27701.md — ISO/IEC 27001 (ISMS) & ISO/IEC 27701 (PIMS) sebagai Kerangka Kematangan Keamanan","Kontrol Paling Relevan untuk Tim Software Delivery → Praktik Kita","Struktur","✅ Checklist Security Hygiene Project (berbasis kategori ISO — anjuran, dicatat di Laporan Audit)","🔏 ISO/IEC 27701 — Privacy Information Management System (PIMS)","🔗 Referensi","🛡️ ISO/IEC 27001:2022 — Information Security Management System (ISMS)"]],["standards/MODULAR-MONOLITH.md","App / Root",400,4,6,11,["Aturan Repository","Aturan Service","Contoh Events","Contoh Listeners (di module lain)","Contoh module.json","Event Map","Integration Test — API Endpoints","MODULAR-MONOLITH.md — Implementasi Modular Monolith Sainskerta"]],["standards/OWASP-ASVS.md","App / Root",191,11,9,13,["A. Authentication — V6","B. Session Management — V7, V9, V3","C. Access Control & Tenant Isolation — V8","D. Input Validation & Injection — V1, V2","E. Cryptography & Secrets — V11, V12, V13","F. Error Handling & Logging — V16","G. File Upload — V5","H. API Security — V4, V3"]],["standards/SAINSKERTA-RULES.md","App / Root",381,4,0,5,["1. Modular Monolith","2. No Foreign Keys","3. Soft Delete & Restore","4. CRUD One Page","5. Right-Side Modal (Drawer)","6. Sidebar 1 Color Icon","API Endpoints","Aturan"]],["standards/SECURITY-CLOUDFLARE.md","App / Root",143,9,5,22,["CF-01: DNS Proxied (Orange-Cloud)","CF-02: Turnstile (Anti-Bot di Form)","CF-03: Rate Limiting Rules","CF-04: WAF Managed Rules + Custom Rules","CF-05: Bot Fight Mode / Super Bot Fight Mode","CF-06: DDoS Protection","CF-07: API Shield — Schema Validation (Anjuran)","CF-08: IP Access Rules / Firewall Rules"]],["standards/SRE-RELIABILITY.md","App / Root",276,10,9,14,["Memilih SLO yang realistis per tier project","SRE-01 — Health Check Endpoint","SRE-02 — Structured Logging","SRE-03 — Uptime Monitoring","SRE-04 — Alerting pada SLO Breach","SRE-05 — Backup + Restore Procedure dengan **Restore Drill yang Terbukti**","SRE-06 — Blameless Incident Postmortem","SRE-RELIABILITY.md — Site Reliability Engineering: SLI, SLO, SLA, Error Budget, Monitoring, Backup & Postmortem"]],["standards/SUPPLY-CHAIN-SECURITY.md","App / Root",270,11,8,15,["\"Black October 2026\"","Respons ekosistem yang relevan (sumber primer)","SC-01 — Exact Version Pinning","SC-02 — Lockfile sebagai Source of Truth","SC-03 — Dependency Review Gate (sebelum merge)","SC-04 — Vulnerability & Malware Scanning di CI","SC-05 — Install Scripts Pihak Ketiga","SC-06 — Paket yang Dipublish Tim Sainskerta"]],["standards/TESTING-TDD.md","Tests",187,8,7,36,["Kenapa mandat 100% bukan tujuan","TESTING-TDD.md — Test-Driven Development, Test Pyramid & Coverage Gate","Target WAJIB","✅ Checklist Testing (Backend, Frontend, Audit)","📊 3. Coverage — Target & Kenapa Bukan 100%","📏 4. Minimum Test yang Berskala (Pengganti Angka Tetap \"9 Unit Test\")","🔗 Referensi","🔴🟢🔵 1. Siklus Red → Green → Refactor"]],["standards/TWELVE-FACTOR.md","App / Root",485,14,13,0,["(a) Definisi / Prinsip Asli","(b) Penerapan di Stack Kita","(b) Penerapan di Stack Kita — **DIFORMALKAN SEBAGAI HARD REQUIREMENT**","1. Modular Monolith ↔ Faktor I (Codebase) — ✅ Kompatibel","2. No-Foreign-Key + Soft Delete ↔ Faktor IV (Backing Services) — ✅ Saling Menguatkan","3. Config via `.env` ↔ Faktor III — ✅ Diformalkan Jadi Hard Requirement","4. Right-Side Drawer Modal / CRUD in One Page ↔ Twelve-Factor — ⚪ Ortogonal","I. Codebase — *One codebase tracked in revision control, many deploys*"]],["standards/UI-UX-STANDARDS.md","App / Root",443,9,7,2,["Aturan","Font Sizes","Font Stack","Framework A — Nielsen's 10 Usability Heuristics","Framework B — Shneiderman's Eight Golden Rules of Interface Design","Framework C — Laws of UX (Jon Yablonski)","Kenapa shadcn/ui?","Library standar (ringan, sesuai framework)"]],["templates/loop.md","App / Root",139,1,0,37,["0. Dua Fundamental (WAJIB)","Adaptation Notes (EXECUTION LAYER)","Aturan: Sub-Agent WAJIB Update Shared Context","Current Phase: `[00-PREREQUISITES]`","Error Log","Loop Protocol (tiap iterasi, urut)","Loop Status — [Nama Project]","Pause/Resume Info"]],["templates/progress.md","App / Root",100,2,0,26,["Catatan","Fase","Issue & Blocker","Log Perubahan","Progress — [Nama Project]","Ringkasan","✅ Fase 00: Prerequisites — `[Selesai / In Progress / Belum]`","⬜ Fase 01: Planning — `[Selesai / In Progress / Belum]`"]],["templates/prompt-phase.md","App / Root",19,0,0,59,["Allowed Tools","Phase: {{PHASE_ID}} - {{PHASE_NAME}}","Requirements","Steps","Task"]],["templates/user_requirement.md","App / Root",147,4,0,10,["Audit Approval","Database Access","Deadline","Deployment Approval","Deskripsi Singkat","Keputusan Arsitektur","Mockup Approval","Nama Project"]]],"edges":[[23,22,1],[1,12,1],[1,13,1],[1,42,1],[3,6,1],[3,7,1],[3,29,1],[10,9,1],[12,13,1],[12,6,1],[12,45,1],[12,43,1],[12,29,1],[12,8,1],[13,6,1],[13,9,1],[13,10,1],[13,30,1],[13,14,1],[13,33,1],[13,41,1],[13,45,1],[13,40,1],[13,8,1],[13,28,1],[13,34,1],[13,37,1],[14,31,1],[14,41,1],[14,30,1],[14,15,1],[14,6,1],[14,45,1],[15,29,1],[15,6,1],[15,38,1],[15,41,1],[15,31,1],[15,40,1],[15,36,1],[15,34,1],[15,39,1],[15,28,1],[15,37,1],[16,6,1],[16,41,1],[16,31,1],[16,38,1],[16,27,1],[16,39,1],[16,28,1],[16,40,1],[16,9,1],[16,10,1],[16,30,1],[16,17,1],[16,14,1],[17,6,1],[17,38,1],[17,27,1],[17,34,1],[17,39,1],[17,28,1],[17,40,1],[17,9,1],[17,10,1],[17,30,1],[17,18,1],[17,41,1],[17,29,1],[17,31,1],[18,36,1],[18,29,1],[18,37,1],[18,6,1],[18,30,1],[18,17,1],[18,19,1],[18,40,1],[19,9,1],[19,30,1],[19,18,1],[19,45,1],[19,43,1],[19,26,1],[5,35,1],[5,26,1],[5,4,1],[5,9,1],[5,30,1],[6,8,1],[6,34,1],[6,27,1],[6,39,1],[6,40,1],[6,14,1],[6,41,1],[6,36,1],[6,17,1],[6,31,1],[6,38,1],[6,33,1],[6,18,1],[6,37,1],[6,10,1],[6,9,1],[6,30,1],[6,29,1],[6,28,1],[7,3,1],[26,8,1],[26,13,1],[26,15,1],[27,17,1],[27,16,1],[27,38,1],[27,41,1],[27,37,1],[28,37,1],[28,26,1],[28,32,1],[28,29,1],[28,40,1],[28,6,1],[28,13,1],[28,15,1],[28,34,1],[28,17,1],[29,37,1],[29,28,1],[29,40,1],[29,6,1],[29,35,1],[29,15,1],[30,6,1],[31,36,1],[31,6,1],[31,38,1],[31,15,1],[31,16,1],[31,41,1],[32,34,1],[32,31,1],[32,26,1],[32,28,1],[32,38,1],[32,39,1],[32,40,1],[32,37,1],[32,36,1],[33,29,1],[33,40,1],[33,39,1],[33,6,1],[33,35,1],[33,15,1],[34,36,1],[34,40,1],[34,37,1],[34,39,1],[34,32,1],[34,38,1],[34,15,1],[34,28,1],[34,17,1],[36,6,1],[36,34,1],[36,38,1],[36,17,1],[36,18,1],[37,34,1],[37,40,1],[37,28,1],[37,29,1],[37,19,1],[37,32,1],[37,6,1],[37,18,1],[37,13,1],[38,18,1],[38,36,1],[38,34,1],[38,32,1],[38,40,1],[38,15,1],[38,17,1],[38,6,1],[39,34,1],[39,15,1],[39,16,1],[39,17,1],[39,33,1],[39,40,1],[39,28,1],[40,26,1],[40,39,1],[40,36,1],[40,37,1],[40,29,1],[40,28,1],[40,18,1],[40,34,1],[40,32,1],[40,17,1],[40,33,1],[40,15,1],[40,38,1],[41,6,1],[41,31,1],[41,35,1],[41,14,1],[41,16,1],[41,36,1],[41,38,1],[8,6,1],[8,41,1],[8,13,1],[8,26,1]],"communities":[{"id":0,"name":"Community 0","count":46},{"id":1,"name":"Community 1","count":43},{"id":2,"name":"Community 2","count":39},{"id":3,"name":"Community 3","count":36},{"id":4,"name":"Community 4","count":35},{"id":5,"name":"Community 5","count":29},{"id":6,"name":"Community 6","count":25},{"id":7,"name":"Community 7","count":24},{"id":8,"name":"Community 8","count":22},{"id":9,"name":"Community 9","count":20},{"id":10,"name":"Community 10","count":20},{"id":11,"name":"Community 11","count":18},{"id":12,"name":"Community 12","count":17},{"id":13,"name":"Community 13","count":17},{"id":14,"name":"Community 14","count":17},{"id":15,"name":"Community 15","count":17},{"id":16,"name":"Community 16","count":16},{"id":17,"name":"Community 17","count":16},{"id":18,"name":"Community 18","count":16},{"id":19,"name":"Community 19","count":15},{"id":20,"name":"Community 20","count":15},{"id":21,"name":"Community 21","count":15},{"id":22,"name":"Community 22","count":15},{"id":23,"name":"Community 23","count":14},{"id":24,"name":"Community 24","count":14},{"id":25,"name":"Community 25","count":14},{"id":26,"name":"Community 26","count":14},{"id":27,"name":"Community 27","count":13},{"id":28,"name":"Community 28","count":12},{"id":29,"name":"Community 29","count":12},{"id":30,"name":"Community 30","count":12},{"id":31,"name":"Community 31","count":11},{"id":32,"name":"Community 32","count":11},{"id":33,"name":"Community 33","count":11},{"id":34,"name":"Community 34","count":11},{"id":35,"name":"Community 35","count":11},{"id":36,"name":"Community 36","count":11},{"id":37,"name":"Community 37","count":11},{"id":38,"name":"Community 38","count":10},{"id":39,"name":"Community 39","count":10},{"id":40,"name":"Community 40","count":10},{"id":41,"name":"Community 41","count":10},{"id":42,"name":"Community 42","count":9},{"id":43,"name":"Community 43","count":9},{"id":44,"name":"Community 44","count":9},{"id":45,"name":"Community 45","count":8},{"id":46,"name":"Community 46","count":8},{"id":47,"name":"Community 47","count":8},{"id":48,"name":"Community 48","count":8},{"id":49,"name":"Community 49","count":8},{"id":50,"name":"Community 50","count":7},{"id":51,"name":"Community 51","count":7},{"id":52,"name":"Community 52","count":7},{"id":53,"name":"Community 53","count":7},{"id":54,"name":"Community 54","count":7},{"id":55,"name":"Community 55","count":7},{"id":56,"name":"Community 56","count":6},{"id":57,"name":"Community 57","count":6},{"id":58,"name":"Community 58","count":6},{"id":59,"name":"Community 59","count":6}]};
+const GODS = [{"label":"RULES-OF-THE-GAME.md","file":"RULES-OF-THE-GAME.md","edges":38},{"label":"TWELVE-FACTOR.md","file":"standards/TWELVE-FACTOR.md","edges":28},{"label":"05-AUDIT.md","file":"phases/05-AUDIT.md","edges":25},{"label":"03-BACKEND.md","file":"phases/03-BACKEND.md","edges":22},{"label":"DATA-PROTECTION-ID.md","file":"standards/DATA-PROTECTION-ID.md","edges":22},{"label":"OWASP-ASVS.md","file":"standards/OWASP-ASVS.md","edges":21},{"label":"01-PLANNING.md","file":"phases/01-PLANNING.md","edges":20},{"label":"SRE-RELIABILITY.md","file":"standards/SRE-RELIABILITY.md","edges":20},{"label":"SUPPLY-CHAIN-SECURITY.md","file":"standards/SUPPLY-CHAIN-SECURITY.md","edges":20},{"label":"🔴 Aturan Mutlak (Absolute Rules)","file":"RULES-OF-THE-GAME.md","edges":20},{"label":"04-FRONTEND.md","file":"phases/04-FRONTEND.md","edges":18},{"label":"TWELVE-FACTOR.md — The Twelve-Factor App (Teori Lengkap + Rekonsiliasi dengan Aturan Sainskerta)","file":"standards/TWELVE-FACTOR.md","edges":17}];
+const CROSS = [{"from":"App / Root","to":"Tests","edges":8},{"from":"Tests","to":"App / Root","edges":7}];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+const LAYER_ORDER = ["Middleware","Pages / Views","API / Routes","Modules / Services","UI Components","Core Libs","Database / Models","Scripts / CLI","App / Root","Tests"];
+const COLOR_VARS = ["--c4","--c3","--c1","--c2","--c5","--c6","--c7","--c8","--c3","--c8"];
+const activeLayers = [...new Set(DATA.files.map(f => f[1]))].sort((a,b) => {
+  const ia = LAYER_ORDER.indexOf(a), ib = LAYER_ORDER.indexOf(b);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+});
+const layerColorVar = Object.fromEntries(activeLayers.map((l, i) => [l, COLOR_VARS[i % COLOR_VARS.length]]));
+
+$("kpiGrid").innerHTML = [
+  ["Source Files", STATS.files, `~${STATS.avg_loc} LoC/file`],
+  ["Total LoC", STATS.total_loc.toLocaleString("id-ID"), `Max ${STATS.max_loc} LoC/file`],
+  ["Graphify AST Nodes", STATS.ast_nodes.toLocaleString("id-ID"), `${STATS.ast_edges.toLocaleString("id-ID")} AST edges`],
+  ["File Dependencies", DATA.edges.length.toLocaleString("id-ID"), `${activeLayers.length} layers`],
+  ["Komunitas Kode", STATS.communities, `Cycles: ${STATS.cycles}`],
+].map(([l, v, s]) => `<div class="kpi"><div class="kpi-lbl">${l}</div><div class="kpi-val">${v}</div><div class="kpi-sub">${s}</div></div>`).join("");
+
+let curTab = "graph";
+function setTab(t) {
+  curTab = t;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("show", p.id === "tab-" + t));
+  if (t === "graph") setTimeout(() => { resize(); draw(); }, 20);
+}
+document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => setTab(b.dataset.tab)));
+
+$("themeBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  root.setAttribute("data-theme", root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  draw();
+});
+
+const nodes = DATA.files.map((f, i) => ({
+  id: i, path: f[0], short: f[0].split("/").slice(-2).join("/"),
+  layer: f[1], loc: f[2], inDeg: f[3], outDeg: f[4], deg: f[3] + f[4],
+  comm: f[5], syms: f[6], x: 0, y: 0, lx: 0, ly: 0, fx: 0, fy: 0, vx: 0, vy: 0
+}));
+const adjOut = Array.from({ length: nodes.length }, () => []);
+const adjIn = Array.from({ length: nodes.length }, () => []);
+DATA.edges.forEach(([s, t, w]) => { adjOut[s].push({ to: t, w }); adjIn[t].push({ from: s, w }); });
+
+const st = {
+  mode: "layered", layer: "all", comm: null, q: "", sel: null, hov: null,
+  scale: 1, ox: 0, oy: 0, dragCanvas: false, dragNode: null, dx: 0, dy: 0, moved: false
+};
+
+function initLayout() {
+  const byL = {};
+  activeLayers.forEach(l => byL[l] = []);
+  nodes.forEach(n => byL[n.layer].push(n));
+  const span = Math.max(900, activeLayers.length * 180);
+  const stepX = activeLayers.length > 1 ? span / (activeLayers.length - 1) : 0;
+  activeLayers.forEach((l, li) => {
+    const list = byL[l].sort((a, b) => b.deg - a.deg);
+    const cols = list.length > 26 ? 2 : 1;
+    const per = Math.ceil(list.length / cols);
+    const cx = 80 + li * stepX;
+    list.forEach((n, idx) => {
+      const c = Math.floor(idx / per), r = idx % per;
+      const xj = cols === 2 ? (c === 0 ? -32 : 32) : 0;
+      const sy = Math.max(15, Math.min(34, 460 / Math.max(1, per)));
+      const y0 = 52 + (460 - (per - 1) * sy) / 2;
+      n.lx = cx + xj;
+      n.ly = y0 + r * sy;
+    });
+  });
+
+  const cx = 560, cy = 270;
+  nodes.forEach((n, i) => {
+    const li = activeLayers.indexOf(n.layer);
+    const ring = n.deg > 10 ? 80 : 130 + li * 28;
+    const ang = i * 2.39996 + li * 0.6;
+    n.fx = cx + Math.cos(ang) * ring * 1.3;
+    n.fy = cy + Math.sin(ang) * ring * 0.85;
+  });
+  const iters = nodes.length > 250 ? 35 : 75;
+  for (let it = 0; it < iters; it++) {
+    const cool = 1 - it / (iters + 5);
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.vx = (a.vx + (cx - a.fx) * 0.015) * 0.82;
+      a.vy = (a.vy + (cy - a.fy) * 0.018) * 0.82;
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const rx = a.fx - b.fx, ry = a.fy - b.fy, d2 = rx*rx + ry*ry + 25;
+        if (d2 < 16000) {
+          const rep = 380 / d2;
+          a.vx += rx * rep * 0.035; a.vy += ry * rep * 0.035;
+          b.vx -= rx * rep * 0.035; b.vy -= ry * rep * 0.035;
+        }
+      }
+    }
+    for (let k = 0; k < DATA.edges.length; k++) {
+      const [s, t, w] = DATA.edges[k], a = nodes[s], b = nodes[t];
+      const rx = b.fx - a.fx, ry = b.fy - a.fy, d = Math.hypot(rx, ry) || 1;
+      const f = ((d - 64) / d) * 0.018 * Math.min(3, Math.sqrt(w));
+      a.vx += rx * f; a.vy += ry * f; b.vx -= rx * f; b.vy -= ry * f;
+    }
+    nodes.forEach(a => {
+      a.fx += Math.max(-18, Math.min(18, a.vx * cool));
+      a.fy += Math.max(-18, Math.min(18, a.vy * cool));
+    });
+  }
+  applyCoords();
+}
+
+function applyCoords() {
+  nodes.forEach(n => { n.x = st.mode === "layered" ? n.lx : n.fx; n.y = st.mode === "layered" ? n.ly : n.fy; });
+}
+
+const cv = $("cv"), ctx = cv.getContext("2d");
+function cssVar(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function fit() {
+  const w = cv.clientWidth || 760, h = cv.clientHeight || 540;
+  if (!nodes.length) return;
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  nodes.forEach(n => { if (n.x<x0) x0=n.x; if (n.x>x1) x1=n.x; if (n.y<y0) y0=n.y; if (n.y>y1) y1=n.y; });
+  const pad = 70, gw = Math.max(120, x1 - x0 + pad*2), gh = Math.max(120, y1 - y0 + pad*2);
+  st.scale = Math.min(w / gw, h / gh, 1.35);
+  st.ox = (w - gw * st.scale) / 2 - (x0 - pad) * st.scale;
+  st.oy = (h - gh * st.scale) / 2 - (y0 - pad) * st.scale;
+}
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const w = Math.max(280, cv.parentElement.clientWidth), h = 540;
+  cv.width = w * dpr; cv.height = h * dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  if (st.scale === 1 && st.ox === 0 && st.oy === 0) fit();
+}
+function radius(n) { return Math.max(5.5, Math.min(18, 5 + Math.sqrt(n.deg) * 2.1)); }
+function matchNode(n) {
+  if (st.layer !== "all" && n.layer !== st.layer) return false;
+  if (st.comm !== null && n.comm !== st.comm) return false;
+  const q = st.q.trim().toLowerCase();
+  if (q && !(n.path + " " + n.layer + " " + n.syms.join(" ")).toLowerCase().includes(q)) return false;
+  return true;
+}
+
+function draw() {
+  const w = cv.clientWidth, h = cv.clientHeight;
+  if (!w || !h) return;
+  const fg = cssVar("--fg"), muted = cssVar("--muted"), border = cssVar("--border"), primary = cssVar("--primary");
+  const lCol = Object.fromEntries(activeLayers.map(l => [l, cssVar(layerColorVar[l])]));
+  ctx.clearRect(0, 0, w, h);
+  ctx.save();
+  ctx.translate(st.ox, st.oy);
+  ctx.scale(st.scale, st.scale);
+
+  if (st.mode === "layered" && activeLayers.length) {
+    const span = Math.max(900, activeLayers.length * 180);
+    const stepX = activeLayers.length > 1 ? span / (activeLayers.length - 1) : 0;
+    activeLayers.forEach((l, li) => {
+      const x = 80 + li * stepX;
+      ctx.save(); ctx.strokeStyle = border; ctx.globalAlpha = 0.45; ctx.setLineDash([4,4]);
+      ctx.beginPath(); ctx.moveTo(x, 28); ctx.lineTo(x, 520); ctx.stroke(); ctx.restore();
+      ctx.fillStyle = lCol[l]; ctx.font = "600 12px system-ui, sans-serif"; ctx.textAlign = "center";
+      ctx.fillText(l, x, 18);
+    });
+  }
+
+  const sel = st.sel, neigh = new Set();
+  if (sel !== null) {
+    neigh.add(sel);
+    adjOut[sel].forEach(e => neigh.add(e.to));
+    adjIn[sel].forEach(e => neigh.add(e.from));
+  }
+  const vis = nodes.map(matchNode);
+  const visCount = vis.filter(Boolean).length;
+
+  DATA.edges.forEach(([s, t, wt]) => {
+    const a = nodes[s], b = nodes[t];
+    const isSel = sel !== null && (s === sel || t === sel);
+    if (sel !== null) {
+      ctx.strokeStyle = isSel ? (s === sel ? primary : lCol[a.layer]) : border;
+      ctx.globalAlpha = isSel ? 0.85 : 0.07;
+      ctx.lineWidth = isSel ? Math.min(3, 1 + Math.sqrt(wt)*0.5) : 0.6;
+    } else {
+      const ok = vis[s] && vis[t];
+      ctx.strokeStyle = ok ? muted : border;
+      ctx.globalAlpha = ok ? 0.2 : 0.05;
+      ctx.lineWidth = ok ? Math.min(2, 0.5 + wt*0.08) : 0.5;
+    }
+    ctx.beginPath(); ctx.moveTo(a.x, a.y);
+    if (st.mode === "layered") { const mx = (a.x + b.x)/2; ctx.bezierCurveTo(mx, a.y, mx, b.y, b.x, b.y); }
+    else ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+  });
+
+  nodes.forEach((n, i) => {
+    const r = radius(n), on = sel !== null ? neigh.has(i) : vis[i];
+    ctx.globalAlpha = on ? 1 : 0.15;
+    ctx.fillStyle = lCol[n.layer] || primary;
+    ctx.beginPath(); ctx.arc(n.x, n.y, sel === i ? r + 3 : r, 0, Math.PI * 2); ctx.fill();
+    if (sel === i || st.hov === i) { ctx.lineWidth = 2.4; ctx.strokeStyle = fg; ctx.stroke(); }
+    const lbl = sel === i || st.hov === i || (sel !== null && neigh.has(i)) || (on && (n.deg >= 12 || visCount <= 28));
+    if (lbl) {
+      ctx.globalAlpha = on ? 0.95 : 0.2;
+      ctx.fillStyle = fg;
+      ctx.font = (sel === i || n.deg >= 16) ? "600 12px system-ui, sans-serif" : "400 12px system-ui, sans-serif";
+      ctx.textAlign = "left";
+      ctx.fillText(n.short, n.x + r + 5, n.y + 4);
+    }
+  });
+  ctx.restore();
+  $("hudCount").textContent = `${visCount}/${nodes.length} files · ${DATA.edges.length} edges`;
+}
+
+function toWorld(sx, sy) { return { x: (sx - st.ox) / st.scale, y: (sy - st.oy) / st.scale }; }
+function hit(wx, wy) {
+  for (let i = nodes.length - 1; i >= 0; i--) {
+    const n = nodes[i], r = radius(n) + 5;
+    if ((wx-n.x)**2 + (wy-n.y)**2 <= r*r) return i;
+  }
+  return null;
+}
+function center(idx) {
+  const n = nodes[idx], w = cv.clientWidth || 760, h = cv.clientHeight || 540;
+  st.scale = Math.max(st.scale, 1.15);
+  st.ox = w/2 - n.x * st.scale; st.oy = h/2 - n.y * st.scale;
+  draw();
+}
+function select(idx) {
+  st.sel = idx;
+  $("clearSel").style.display = idx === null ? "none" : "inline-block";
+  renderInspector(); draw();
+}
+
+function renderInspector() {
+  if (st.sel === null) {
+    const top = [...nodes].sort((a,b) => b.deg - a.deg).slice(0, 8);
+    $("inspBody").innerHTML = `<p style="color:var(--muted);margin-bottom:10px;">Klik node di kanvas untuk melihat blast radius, pemanggil, dependensi, dan simbol AST.</p>
+      <div style="font-weight:600;margin-bottom:6px;">File Paling Sentral:</div>
+      ${top.map(n => `<button type="button" class="nav-item pick" data-id="${n.id}"><span class="mono" style="overflow:hidden;text-overflow:ellipsis;">${esc(n.path)}</span><span style="color:var(--muted);">${n.deg}×</span></button>`).join("")}`;
+    document.querySelectorAll(".pick").forEach(b => b.addEventListener("click", () => { select(+b.dataset.id); center(+b.dataset.id); }));
+    return;
+  }
+  const n = nodes[st.sel];
+  const callers = [...adjIn[st.sel]].sort((a,b) => b.w - a.w);
+  const deps = [...adjOut[st.sel]].sort((a,b) => b.w - a.w);
+  $("inspBody").innerHTML = `
+    <span class="badge">${esc(n.layer)}</span>
+    <div class="mono" style="font-weight:700;font-size:13px;word-break:break-all;margin:6px 0 8px;">${esc(n.path)}</div>
+    <div class="stat-mini" style="margin-bottom:10px;">
+      <div>LoC<b>${n.loc}</b></div>
+      <div>Pemanggil<b style="color:var(--warn);">${callers.length}</b></div>
+      <div>Imports<b style="color:var(--primary);">${deps.length}</b></div>
+    </div>
+    <div style="font-weight:600;margin-bottom:4px;">Simbol AST (${n.syms.length}):</div>
+    <div style="margin-bottom:10px;">${n.syms.map(s => `<span class="chip">${esc(s)}</span>`).join("") || '<span style="color:var(--muted);">—</span>'}</div>
+    <div style="font-weight:600;margin-bottom:4px;">Blast Radius / Pemanggil (${callers.length}):</div>
+    <div style="max-height:130px;overflow-y:auto;margin-bottom:10px;">
+      ${callers.slice(0,25).map(c => `<button type="button" class="nav-item nav" data-id="${c.from}"><span class="mono" style="overflow:hidden;text-overflow:ellipsis;">${esc(nodes[c.from].path)}</span><span>${c.w}×</span></button>`).join("") || '<div style="color:var(--muted);">Entry point</div>'}
+    </div>
+    <div style="font-weight:600;margin-bottom:4px;">Bergantung Pada (${deps.length}):</div>
+    <div style="max-height:130px;overflow-y:auto;">
+      ${deps.slice(0,25).map(d => `<button type="button" class="nav-item nav" data-id="${d.to}"><span class="mono" style="overflow:hidden;text-overflow:ellipsis;">${esc(nodes[d.to].path)}</span><span>${d.w}×</span></button>`).join("") || '<div style="color:var(--muted);">Leaf module</div>'}
+    </div>`;
+  document.querySelectorAll(".nav").forEach(b => b.addEventListener("click", () => { select(+b.dataset.id); center(+b.dataset.id); }));
+}
+
+function renderPills() {
+  const counts = {};
+  nodes.forEach(n => counts[n.layer] = (counts[n.layer] || 0) + 1);
+  let h = `<button type="button" class="pill ${st.layer==='all'&&st.comm===null?'active':''}" data-layer="all">Semua (${nodes.length})</button>`;
+  activeLayers.forEach(l => {
+    h += `<button type="button" class="pill ${st.layer===l?'active':''}" data-layer="${esc(l)}"><span class="dot" style="background:var(${layerColorVar[l]})"></span>${esc(l)} (${counts[l]||0})</button>`;
+  });
+  if (st.comm !== null) h += `<button type="button" id="clrComm" class="pill active">Komunitas #${st.comm} ✕</button>`;
+  $("layerPills").innerHTML = h;
+  document.querySelectorAll(".pill[data-layer]").forEach(b => b.addEventListener("click", () => { st.layer = b.dataset.layer; st.comm = null; renderPills(); draw(); }));
+  const cc = $("clrComm"); if (cc) cc.addEventListener("click", () => { st.comm = null; renderPills(); draw(); });
+}
+
+function renderSecondary() {
+  const maxG = Math.max(1, ...GODS.map(g => g.edges));
+  $("godList").innerHTML = GODS.map((g, i) => `
+    <div class="bar-row">
+      <div class="bar-top"><span class="mono"><b>${i+1}. ${esc(g.label)}</b> <span style="color:var(--muted);">${esc(g.file)}</span></span><span class="mono" style="color:var(--primary);font-weight:700;">${g.edges} edges</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(g.edges/maxG*100)}%;background:var(${COLOR_VARS[i%COLOR_VARS.length]});"></div></div>
+    </div>`).join("") || '<div style="color:var(--muted);">Belum ada node AST terhubung.</div>';
+
+  const maxC = Math.max(1, ...CROSS.map(c => c.edges));
+  $("crossList").innerHTML = CROSS.map((c, i) => `
+    <div class="bar-row">
+      <div class="bar-top"><span><b>${esc(c.from)}</b> → ${esc(c.to)}</span><span class="mono" style="color:var(--muted);">${c.edges} edges</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(c.edges/maxC*100)}%;background:var(${COLOR_VARS[i%COLOR_VARS.length]});"></div></div>
+    </div>`).join("") || '<div style="color:var(--muted);">Semua relasi berada dalam satu layer.</div>';
+
+  $("commGrid").innerHTML = DATA.communities.map(c => `
+    <button type="button" class="comm-card" data-cid="${c.id}">
+      <div style="display:flex;justify-content:space-between;gap:6px;font-size:12px;font-weight:600;">
+        <span class="mono" style="overflow:hidden;text-overflow:ellipsis;">#${c.id} ${esc(c.name)}</span>
+        <span class="badge">${c.count}</span>
+      </div>
+    </button>`).join("");
+  document.querySelectorAll(".comm-card").forEach(b => b.addEventListener("click", () => {
+    st.comm = +b.dataset.cid; st.layer = "all"; st.sel = null;
+    setTab("graph"); renderPills(); draw();
+  }));
+}
+
+cv.addEventListener("pointerdown", e => {
+  const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+  const w = toWorld(sx, sy), h = hit(w.x, w.y);
+  st.dx = sx; st.dy = sy; st.moved = false;
+  if (h !== null) st.dragNode = h; else st.dragCanvas = true;
+  cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener("pointermove", e => {
+  const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+  if (st.dragNode !== null) { const w = toWorld(sx, sy); nodes[st.dragNode].x = w.x; nodes[st.dragNode].y = w.y; st.moved = true; draw(); }
+  else if (st.dragCanvas) { st.ox += sx - st.dx; st.oy += sy - st.dy; st.dx = sx; st.dy = sy; st.moved = true; draw(); }
+  else { const h = hit(toWorld(sx, sy).x, toWorld(sx, sy).y); if (h !== st.hov) { st.hov = h; cv.style.cursor = h !== null ? "pointer" : "grab"; draw(); } }
+});
+cv.addEventListener("pointerup", e => {
+  const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+  if (!st.moved) select(hit(toWorld(sx, sy).x, toWorld(sx, sy).y));
+  st.dragNode = null; st.dragCanvas = false;
+});
+cv.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+  const nxt = Math.max(0.3, Math.min(3.5, st.scale * (e.deltaY < 0 ? 1.12 : 0.89)));
+  st.ox = sx - ((sx - st.ox) / st.scale) * nxt;
+  st.oy = sy - ((sy - st.oy) / st.scale) * nxt;
+  st.scale = nxt; draw();
+}, { passive: false });
+
+$("modeLayered").addEventListener("click", () => { st.mode="layered"; $("modeLayered").classList.add("active"); $("modeForce").classList.remove("active"); applyCoords(); fit(); draw(); });
+$("modeForce").addEventListener("click", () => { st.mode="force"; $("modeForce").classList.add("active"); $("modeLayered").classList.remove("active"); applyCoords(); fit(); draw(); });
+$("searchBox").addEventListener("input", e => { st.q = e.target.value; draw(); });
+$("zoomIn").addEventListener("click", () => { st.scale = Math.min(3.5, st.scale * 1.25); draw(); });
+$("zoomOut").addEventListener("click", () => { st.scale = Math.max(0.3, st.scale * 0.8); draw(); });
+$("zoomReset").addEventListener("click", () => { fit(); draw(); });
+$("clearSel").addEventListener("click", () => select(null));
+window.addEventListener("resize", () => { if (curTab === "graph") { resize(); draw(); } });
+
+initLayout(); renderPills(); renderInspector(); renderSecondary(); resize(); draw();
+</script>
+</body>
+</html>
