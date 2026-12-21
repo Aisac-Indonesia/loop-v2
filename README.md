@@ -1,7 +1,7 @@
 # Sainskerta Loop V2 — TaskFlow Edition
 
 <p align="center">
-  <img src="promo/logo.png" alt="LOOP V2 logo mark" width="140">
+  <img src="promo/logo.webp" alt="LOOP V2 logo mark" width="140">
 </p>
 
 ![LOOP V2 - Loop engineering with persistent state](promo/banner.png)
@@ -175,13 +175,13 @@ di bawah lisensi MIT yang sama:
 
 | Aset | File | Kegunaan |
 | --- | --- | --- |
-| Logo mark | `promo/logo.png` | Ikon / avatar (1024x1024) |
-| Logo lockup | `promo/logo-wordmark.png` | Docs, header, slide |
-| Software box | `promo/software-box.png` | Render produk 3D |
-| Poster | `promo/poster.png` | Key art / cetak (portrait) |
-| Banner | `promo/banner.png` | Hero wide / header README |
+| Logo mark | `promo/logo.webp` | Ikon / avatar (1024x1024) |
+| Logo lockup | `promo/logo-wordmark.webp` | Docs, header, slide |
+| Software box | `promo/software-box.webp` | Render produk 3D |
+| Poster | `promo/poster.webp` | Key art / cetak (portrait) |
+| Banner | `promo/banner.webp` | Hero wide / header README |
 | Social preview | `promo/social-preview.png` | GitHub/Open Graph (1280x640) |
-| Feature showcase | `promo/feature-showcase.png` | Grid 4 fitur utama |
+| Feature showcase | `promo/feature-showcase.webp` | Grid 4 fitur utama |
 | Social square | `promo/social-square.png` | Post IG / X (1:1) |
 | Video iklan | `promo/loop-v2-ad-15s.mp4` | Iklan launch 15 detik 1080p + audio |
 
@@ -189,10 +189,10 @@ Palet brand: emerald `#10b981`, gold `#fbbf24`, charcoal `#0c1210`.
 Delapan node pada loop = delapan fase; node emas = approval gate (human-in-the-loop).
 
 <p align="center">
-  <img src="promo/software-box.png" alt="LOOP V2 software box — cylindrical poster-tube packaging" width="380">
+  <img src="promo/software-box.webp" alt="LOOP V2 software box — cylindrical poster-tube packaging" width="380">
 </p>
 
-<img src="promo/feature-showcase.png" alt="LOOP V2 feature showcase" width="100%">
+<img src="promo/feature-showcase.webp" alt="LOOP V2 feature showcase" width="100%">
 
 ## 📜 Lisensi
 
