@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "loop-v2": { "command": "node", "args": ["mcp/user.mjs"] },
+    "loop-v2-admin": { "command": "node", "args": ["mcp/admin.mjs"] }
+  }
+}

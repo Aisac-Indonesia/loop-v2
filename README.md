@@ -204,6 +204,10 @@ MIT — Open source untuk project development.
 
 ---
 
+## MCP (Claude dan aplikasi AI lain)
+
+Folder `mcp/` berisi dua server MCP lokal: `loop-v2` untuk membaca isi repositori ini, dan `loop-v2-admin` untuk mengubah dan memeriksanya. Cara menyambungkannya ada di [`mcp/README.md`](mcp/README.md).
+
 <!-- GRAPHIFY:START -->
 ## Architecture & Code Graph (Graphify)
 
